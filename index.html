@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LVZH STUDIO — Портфолио сайтов и приложений</title>
+  <meta name="description" content="Портфолио работ LVZH STUDIO: минималистичные сайты для бизнеса, визитки и веб-инструменты под заказ." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="LVZH STUDIO — Портфолио сайтов и приложений" />
+  <meta property="og:description" content="Примеры работ, форматы проектов и связь для заказа сайта или приложения." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0e1015;
+      --surface: #151821;
+      --surface-2: #1b202c;
+      --border: #252b3b;
+      --text: #eef1f6;
+      --muted: #949bad;
+      --accent: #5b7cfa;
+      --accent-soft: rgba(91, 124, 250, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(14, 16, 21, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(91, 124, 250, 0.35);
+      color: #b7c6ff;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.15;
+      font-weight: 700;
+      max-width: 720px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: #363f57;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #496be8;
+      border-color: #496be8;
+    }
+
+    section {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .card-link {
+      color: #9ab0ff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">LVZH STUDIO</a>
+      <nav class="nav-links">
+        <a href="#works">Работы</a>
+        <a href="#services">Услуги</a>
+        <a href="#contact">Связаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <span class="badge">Портфолио работ</span>
+      <h1>Аккуратные сайты для бизнеса и веб-инструменты под задачи</h1>
+      <p>
+        Примеры моих проектов: страницы-визитки с меню и ценами, аккуратные лендинги и удобные веб-интерфейсы.
+        Подходит, чтобы показать заказчику готовый пример до старта работы.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#works">Смотреть работы</a>
+        <a class="btn" href="#contact">Написать</a>
+      </div>
+    </div>
+
+    <section id="works">
+      <div class="container">
+        <h2 class="section-title">Примеры работ</h2>
+        <p class="section-sub">Выбери фильтр, чтобы посмотреть проекты по категориям</p>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all" type="button">Все</button>
+          <button class="filter-btn" data-filter="site" type="button">Сайты</button>
+          <button class="filter-btn" data-filter="app" type="button">Инструменты</button>
+        </div>
+
+        <div class="grid">
+          <article class="card" data-type="site">
+            <div>
+              <div class="card-tag">Сайт-визитка · Локальный бизнес</div>
+              <h3>Кофейня — меню, цены и адрес</h3>
+              <p>Понятная страница с напитками и едой, ценами, режимом работы и кнопкой маршрута на карте.</p>
+            </div>
+            <a class="card-link" href="#contact">Запросить пример →</a>
+          </article>
+
+          <article class="card" data-type="app">
+            <div>
+              <div class="card-tag">Веб-интерфейс · Монтаж и клипы</div>
+              <h3>LVZH CUTS — студия нарезок</h3>
+              <p>Интерфейс с выбором пропорций экрана, фонов, шрифтов, таймкодов и предпросмотром кадра.</p>
+            </div>
+            <a class="card-link" href="#contact">Запросить пример →</a>
+          </article>
+
+          <article class="card" data-type="site">
+            <div>
+              <div class="card-tag">Лендинг · Услуги</div>
+              <h3>Страница мастера или проекта</h3>
+              <p>Аккуратный одностраничник, который хорошо смотрится на телефоне и ПК и быстро открывается.</p>
+            </div>
+            <a class="card-link" href="#contact">Запросить пример →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Форматы работы</h2>
+        <p class="section-sub">От аккуратного примера до публикации в интернете</p>
+
+        <div class="grid">
+          <div class="card">
+            <div>
+              <div class="card-tag">01 · Визитки</div>
+              <h3>Сайты для заведений и услуг</h3>
+              <p>Делаю понятные страницы, куда можно направить клиента из карт, соцсетей или мессенджера.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-tag">02 · Интерфейсы</div>
+              <h3>Веб-панели и прототипы</h3>
+              <p>Собираю удобные экраны с настройками, списками и предпросмотром под конкретную задачу.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-tag">03 · Публикация</div>
+              <h3>Выкладка и подготовка к поиску</h3>
+              <p>Публикую сайт на бесплатном хостинге, настраиваю заголовки и описание для поисковиков.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2 class="section-title" style="margin-bottom:4px;">Связь для заказа</h2>
+            <p class="section-sub" style="margin-bottom:0;">
+              Замени ссылку ниже на свой Telegram (например, <code>https://t.me/твой_ник</code>) перед публикацией.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      LVZH STUDIO · Портфолио работ
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('#works .card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        workCards.forEach((card) => {
+          const matches = filter === 'all' || card.dataset.type === filter;
+          card.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
