@@ -1,593 +1,317 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="ggynbtSsoNecYUxSoXFn6CmPBye012Djfx4bUUMWkZQ" />
-  <meta name="description" content="lvzhweb — живая прокрутка, биография, сайты и нарезки от 150 грн, выход в поиск и переход в Telegram @lvzhweb." />
-  <title>lvzhweb — Scroll Motion • от 150 грн</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="google-site-verification" content="ggynbtSsoNecYUxSoXFn6CmPBye012Djfx4bUUMWkZQ" />
+<meta name="description" content="lvzhweb — делаю сайты, оформляю нарезки и помогаю сайту попасть в поиск Google. Цены от 150 грн. Telegram @lvzhweb." />
+<meta name="theme-color" content="#000000" />
+<title>lvzhweb — сайты, нарезки, поиск Google</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#000; --fg:#fff; --mid:#a3a3a3; --dim:#5c5c5c; --line:rgba(255,255,255,.16);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.65;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #090712;
-      color: #f7f5ff;
-      overflow-x: hidden;
-      line-height: 1.55;
-    }
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%)}
+.rail{position:fixed;top:0;left:0;right:0;height:2px;z-index:70}
+.rail i{display:block;height:100%;width:0;background:#fff}
 
-    /* Индикатор прокрутки сверху */
-    .progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      z-index: 90;
-    }
+header{position:fixed;top:0;left:0;right:0;z-index:60;padding:calc(18px + env(safe-area-inset-top,0px)) 28px 18px;
+  display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'Instrument Serif',serif;font-size:1.7rem;text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:26px;align-items:center;font-size:.92rem;font-weight:500}
+nav a{text-decoration:none;color:var(--mid);transition:color .2s}
+nav a:hover{color:#fff}
+nav .tg{color:#000;background:#fff;padding:9px 18px;border-radius:999px;font-weight:600}
+nav .tg:hover{color:#000;background:#d9d9d9}
 
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ff6b00, #ff2e93, #00f5d4, #ffd60a);
-    }
+main{position:relative;z-index:5}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  width:min(1080px,100% - 56px);margin:0 auto;padding:120px 0 80px}
+.col{max-width:560px}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(3.4rem,9.5vw,7.4rem)}
+h1 em,h2 em{font-style:italic;color:var(--mid)}
+h2{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:26px}
+p.lead{font-size:1.2rem;color:var(--mid);margin:28px 0 38px;max-width:30em}
+p{color:var(--mid)}
+p + p{margin-top:16px}
+.tag{color:var(--dim);font-size:.9rem;margin-bottom:22px}
 
-    /* Плавающая шапка */
-    .hud-nav {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(980px, calc(100% - 28px));
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: rgba(16, 13, 30, 0.78);
-      backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    }
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;padding:14px 26px;border-radius:999px;border:1px solid #fff;transition:.25s}
+.btn.solid{background:#fff;color:#000}
+.btn.solid:hover{background:transparent;color:#fff}
+.btn.line:hover{background:#fff;color:#000}
 
-    .brand {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.35rem;
-      color: #fff;
-      text-decoration: none;
-      letter-spacing: 0.02em;
-    }
+/* About */
+.facts{margin-top:34px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.facts dt,.facts b{color:#fff;font-weight:600;font-size:.95rem}
+.facts span{color:var(--mid);font-size:.97rem}
 
-    .hud-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+/* Services */
+.list{border-top:1px solid var(--line);max-width:760px}
+.item{display:grid;grid-template-columns:1fr 1.5fr;gap:26px;padding:28px 0;border-bottom:1px solid var(--line);transition:padding-left .3s}
+.item:hover{padding-left:12px}
+.item h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:2rem;line-height:1.1}
+.item p{font-size:.98rem}
 
-    .tg-go {
-      text-decoration: none;
-      background: linear-gradient(135deg, #ff6b00, #ff2e93);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.86rem;
-      padding: 8px 15px;
-      border-radius: 999px;
-      box-shadow: 0 0 22px rgba(255, 46, 147, 0.45);
-      transition: transform 0.2s ease;
-    }
+/* Price */
+.prices{max-width:820px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.1fr 1.5fr auto;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+.row h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:2rem;line-height:1.1}
+.row p{font-size:.97rem}
+.row .sum{font-family:'Instrument Serif',serif;font-size:2.2rem;color:#fff;white-space:nowrap}
+.note{margin-top:22px;font-size:.92rem;color:var(--dim);max-width:34em}
 
-    .tg-go:hover { transform: scale(1.05); }
+/* Contact */
+.links{display:grid;gap:0;max-width:520px;border-top:1px solid var(--line);margin-top:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.15rem;font-weight:500;transition:padding-left .3s,color .2s}
+.links a:hover{padding-left:12px}
+.links span{color:var(--mid);font-weight:400}
+footer{position:relative;z-index:5;padding:30px 28px calc(36px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-    .phone-go {
-      text-decoration: none;
-      background: rgba(0, 245, 212, 0.14);
-      border: 1.5px solid rgba(0, 245, 212, 0.45);
-      color: #00f5d4;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 7px 13px;
-      border-radius: 999px;
-    }
-
-    /* Стартовый экран */
-    .intro {
-      min-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 100px 20px 50px;
-      position: relative;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 214, 10, 0.14);
-      border: 1.5px solid rgba(255, 214, 10, 0.45);
-      color: #ffd60a;
-      font-weight: 800;
-      font-size: 0.82rem;
-      margin-bottom: 16px;
-    }
-
-    .intro h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(2.4rem, 6vw, 4.3rem);
-      line-height: 1.04;
-      max-width: 820px;
-      margin-bottom: 16px;
-    }
-
-    .intro h1 span {
-      background: linear-gradient(90deg, #ff6b00, #ff2e93, #00f5d4);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .intro p {
-      max-width: 580px;
-      color: #b7b1d6;
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-    }
-
-    .scroll-hint {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
-      color: #00f5d4;
-      animation: bounceDown 1.6s ease-in-out infinite;
-    }
-
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(8px); }
-    }
-
-    /* Сцена прокрутки с движущимся объектом */
-    .motion-section {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 20px 90px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .sticky-stage {
-      position: sticky;
-      top: 96px;
-      padding: 24px;
-      border-radius: 30px;
-      background: radial-gradient(circle at 25% 20%, rgba(255, 107, 0, 0.22), transparent 55%),
-                  radial-gradient(circle at 80% 75%, rgba(255, 46, 147, 0.2), transparent 55%),
-                  #141026;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6);
-      perspective: 1000px;
-    }
-
-    .rig {
-      background: #0c0918;
-      border: 2px solid rgba(0, 245, 212, 0.35);
-      border-radius: 24px;
-      padding: 24px;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .rig-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .rig-tag {
-      background: rgba(255, 46, 147, 0.2);
-      border: 1px solid rgba(255, 46, 147, 0.5);
-      color: #ff8ed0;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .rig-price {
-      background: rgba(255, 214, 10, 0.18);
-      border: 1.5px solid rgba(255, 214, 10, 0.55);
-      color: #ffd60a;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.05rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .rig h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-
-    .rig p {
-      color: #c2bce0;
-      font-size: 0.96rem;
-      margin-bottom: 16px;
-    }
-
-    .parts-visual {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .part-tile {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 10px;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #00f5d4;
-      transition: transform 0.12s linear;
-    }
-
-    .meter {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 25%;
-      background: linear-gradient(90deg, #ff6b00, #ff2e93, #00f5d4);
-      transition: width 0.14s linear;
-    }
-
-    /* Карточки этапов справа */
-    .chapter-list {
-      display: grid;
-      gap: 24px;
-    }
-
-    .chapter {
-      background: #141026;
-      border: 2px solid rgba(255, 255, 255, 0.12);
-      border-radius: 26px;
-      padding: 26px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .chapter.active {
-      border-color: #ff6b00;
-      transform: translateX(6px);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 107, 0, 0.22);
-    }
-
-    .chapter-kicker {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.88rem;
-      color: #00f5d4;
-      margin-bottom: 6px;
-    }
-
-    .chapter h3 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.5rem;
-      margin-bottom: 10px;
-    }
-
-    .chapter p {
-      color: #b7b1d6;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-
-    .chapter ul {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-
-    .chapter ul li::before {
-      content: "⚡ ";
-      color: #ffd60a;
-    }
-
-    .chapter-price {
-      display: inline-block;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      color: #ffd60a;
-    }
-
-    /* Переходник в Telegram */
-    .tg-portal {
-      max-width: 1060px;
-      margin: 0 auto 80px;
-      padding: 0 20px;
-    }
-
-    .portal-card {
-      background: linear-gradient(125deg, #ff6b00, #ff2e93, #5a189a);
-      border-radius: 30px;
-      padding: 32px 28px;
-      box-shadow: 0 24px 60px rgba(255, 46, 147, 0.3);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .portal-card h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
-      margin-bottom: 6px;
-    }
-
-    .portal-card p {
-      max-width: 540px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .portal-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-white {
-      text-decoration: none;
-      background: #fff;
-      color: #090712;
-      font-weight: 800;
-      padding: 13px 22px;
-      border-radius: 16px;
-      transition: transform 0.2s ease;
-    }
-
-    .btn-white:hover { transform: scale(1.04); }
-
-    .btn-dark-pill {
-      text-decoration: none;
-      background: rgba(9, 7, 18, 0.78);
-      color: #ffd60a;
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      font-weight: 800;
-      padding: 12px 18px;
-      border-radius: 16px;
-    }
-
-    @media (max-width: 860px) {
-      .motion-section {
-        grid-template-columns: 1fr;
-      }
-      .sticky-stage {
-        position: relative;
-        top: 0;
-      }
-    }
-  </style>
+@media(max-width:720px){
+  header{padding-left:18px;padding-right:18px}
+  nav a:not(.tg){display:none}
+  .shade{background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.9) 100%)}
+  .facts div,.item,.row{grid-template-columns:1fr;gap:8px}
+  .row .sum{font-size:1.8rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item,.links a{transition:none}}
+</style>
 </head>
 <body>
-  <div class="progress-track">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
+<div class="rail"><i id="bar"></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade"></div>
 
-  <header class="hud-nav">
-    <a href="#top" class="brand">lvzhweb</a>
-    <div class="hud-actions">
-      <a href="tel:+16068981028" class="phone-go">+1 606 898 1028</a>
-      <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="tg-go">Telegram @lvzhweb</a>
-    </div>
-  </header>
+<header>
+  <a class="brand" href="#top">lvzhweb</a>
+  <nav aria-label="Навигация">
+    <a href="#about">Обо мне</a>
+    <a href="#work">Работа</a>
+    <a href="#price">Цены</a>
+    <a class="tg" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Telegram</a>
+  </nav>
+</header>
 
-  <section id="top" class="intro">
-    <div class="pill">lvzhweb • Сайты, нарезки и поиск от 150 грн</div>
-    <h1>Всё <span>движется</span> при прокрутке</h1>
-    <p>
-      Крути вниз — центральный блок поворачивается, меняет слои и показывает биографию lvzhweb, какие сайты и нарезки делаю, цены от 150 грн и как попасть в поиск.
-    </p>
-    <div class="scroll-hint">↓ Листай вниз ↓</div>
-  </section>
-
-  <main class="motion-section">
-    <aside class="sticky-stage">
-      <div class="rig" id="rig">
-        <div class="rig-top">
-          <span class="rig-tag" id="rigTag">01 / БИОГРАФИЯ</span>
-          <span class="rig-price" id="rigPrice">от 150 грн</span>
-        </div>
-        <h2 id="rigTitle">Кто я и как начал lvzhweb</h2>
-        <p id="rigText">
-          Начинал с экспериментов над экранами, эффектами и игровыми задумками, а затем перешёл к созданию сайтов с меню, ценами, нарезками и подготовкой к поиску.
-        </p>
-        <div class="parts-visual">
-          <div class="part-tile" id="tile1">Анимации</div>
-          <div class="part-tile" id="tile2">Сайты от 150₴</div>
-          <div class="part-tile" id="tile3">Поиск Google</div>
-        </div>
-        <div class="meter">
-          <div class="meter-fill" id="meterFill"></div>
-        </div>
-        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="tg-go" style="display: inline-block;">
-          Перейти в @lvzhweb →
-        </a>
-      </div>
-    </aside>
-
-    <div class="chapter-list">
-      <article class="chapter active"
-        data-tag="01 / БИОГРАФИЯ"
-        data-price="от 150 грн"
-        data-title="Кто я и как начал lvzhweb"
-        data-text="Собрал проект lvzhweb из любви к живому движению, понятным интерфейсам и практике. Сначала пробовал экраны, нарезки и игровые механики, а потом начал делать сайты под реальные задачи."
-        data-meter="25%">
-        <div class="chapter-kicker">ЭТАП 01 • БИОГРАФИЯ</div>
-        <h3>Кто я и как начал</h3>
-        <p>
-          Делаю сайты и интерфейсы, где нет скучной стены текста — всё живо, читаемо и ведёт к действию. Начинал с разбора того, как устроены страницы, анимации и подача контента.
-        </p>
-        <ul>
-          <li>Практика с экранами, эффектами и идеями с самого старта</li>
-          <li>Переход к сайтам для кофеен, услуг, каталогов и поиска</li>
-          <li>Размещение на GitHub Pages и подключение Search Console</li>
-        </ul>
-        <span class="chapter-price">Старт от 150 грн</span>
-      </article>
-
-      <article class="chapter"
-        data-tag="02 / САЙТЫ И ПРАЙС"
-        data-price="от 150 грн"
-        data-title="Какие сайты делаю и цены"
-        data-text="Сайты для кофеен с меню и ценами, лендинги под услуги и экспертов, каталоги и промо-страницы с адаптацией под телефон и живыми анимациями."
-        data-meter="50%">
-        <div class="chapter-kicker">ЭТАП 02 • САЙТЫ</div>
-        <h3>Сайты от 150 грн</h3>
-        <p>
-          Подбираю формат под задачу: от быстрой страницы с меню и ценами до многоблочной витрины.
-        </p>
-        <ul>
-          <li>Сайт кофейни с меню и ценами — от 150 грн</li>
-          <li>Лендинг под услуги или личный бренд — от 250 грн</li>
-          <li>Каталог / промо-страница с разделами — от 400 грн</li>
-        </ul>
-        <span class="chapter-price">Базовый сайт — от 150 грн</span>
-      </article>
-
-      <article class="chapter"
-        data-tag="03 / НАРЕЗКИ И ИГРЫ"
-        data-price="от 150 грн"
-        data-title="Нарезки видео, сплит-скрин и игры"
-        data-text="Оформление нарезок с текстом, баннерами и сплит-скрином, а также игровые концепты и интерактивные экраны с динамикой."
-        data-meter="75%">
-        <div class="chapter-kicker">ЭТАП 03 • НАРЕЗКИ И ИГРЫ</div>
-        <h3>Нарезки и игровые экраны</h3>
-        <p>
-          Помогаю оформить ролики и экраны с акцентом на движение, плашки, текст и разделение экрана.
-        </p>
-        <ul>
-          <li>Оформление нарезок и сплит-скрина — от 150 грн</li>
-          <li>Игровые концепты и интерактив — от 200 грн</li>
-        </ul>
-        <span class="chapter-price">От 150 грн</span>
-      </article>
-
-      <article class="chapter"
-        data-tag="04 / ВЫВОД В ПОИСК"
-        data-price="от 150 грн"
-        data-title="Сколько стоит сайт в поиске"
-        data-text="Настраиваю мета-теги, заголовки, описания и отправляю страницу на индексацию, чтобы сайт попадал в поиск по запросам."
-        data-meter="100%">
-        <div class="chapter-kicker">ЭТАП 04 • ПОИСК</div>
-        <h3>Вывод сайта в поиск</h3>
-        <p>
-          Отправка страницы в индекс ставит её в очередь на обход, а тексты и мета-теги помогают людям находить её по запросам.
-        </p>
-        <ul>
-          <li>Мета-теги и отправка в индекс — от 150 грн</li>
-          <li>Тексты и структура под запросы — от 350 грн</li>
-        </ul>
-        <span class="chapter-price">От 150 грн</span>
-      </article>
-    </div>
-  </main>
-
-  <section class="tg-portal">
-    <div class="portal-card">
-      <div>
-        <h2>Перейти в Telegram @lvzhweb</h2>
-        <p>
-          Напиши в Telegram или позвони по номеру +1 606 898 1028 — обсудим сайт, нарезки или вывод в поиск от 150 грн.
-        </p>
-      </div>
-      <div class="portal-btns">
-        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-white">Открыть @lvzhweb</a>
-        <a href="tel:+16068981028" class="btn-dark-pill">+1 606 898 1028</a>
+<main id="top">
+  <section>
+    <div class="col">
+      <p class="tag">lvzhweb · сайты, нарезки, поиск</p>
+      <h1>Сайты <em>без лишнего</em></h1>
+      <p class="lead">Делаю сайты, оформляю экраны для нарезок и помогаю странице попасть в поиск Google. Работаю один, цены от 150 грн.</p>
+      <div class="btns">
+        <a class="btn solid" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+        <a class="btn line" href="#price">Смотреть цены</a>
       </div>
     </div>
   </section>
 
-  <script>
-    const progressBar = document.getElementById('progressBar');
-    const rig = document.getElementById('rig');
-    const rigTag = document.getElementById('rigTag');
-    const rigPrice = document.getElementById('rigPrice');
-    const rigTitle = document.getElementById('rigTitle');
-    const rigText = document.getElementById('rigText');
-    const meterFill = document.getElementById('meterFill');
-    const tile1 = document.getElementById('tile1');
-    const tile2 = document.getElementById('tile2');
-    const tile3 = document.getElementById('tile3');
-    const chapters = document.querySelectorAll('.chapter');
+  <section id="about">
+    <div class="col">
+      <h2>Обо мне</h2>
+      <p>Я начинал не с заказов, а с интереса: как устроены интерфейсы, эффекты и анимации. Потом занялся нарезками и игровыми идеями, а сейчас делаю сайты под конкретные задачи.</p>
+      <p>Всё, что вижу в прайсе, я делаю сам: от первой версии до публикации.</p>
+      <div class="facts">
+        <div><b>Начало</b><span>Интерфейсы, эффекты, игровые идеи</span></div>
+        <div><b>Практика</b><span>Нарезки: текст, баннеры, сплит-скрин</span></div>
+        <div><b>Сейчас</b><span>Сайты с адаптацией под телефон и подключение к Google Search Console</span></div>
+      </div>
+    </div>
+  </section>
 
-    function onScroll() {
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+  <section id="work">
+    <h2>Чем <em>занимаюсь</em></h2>
+    <div class="list">
+      <div class="item"><h3>Сайты</h3><p>Кофейни с меню и ценами, страницы услуг, личный бренд, каталоги и лендинги. Открываются на телефоне и компьютере.</p></div>
+      <div class="item"><h3>Нарезки</h3><p>Оформление экранов для видео: текст, баннеры, сплит-скрин.</p></div>
+      <div class="item"><h3>Поиск Google</h3><p>Мета-теги, подтверждение сайта в Search Console и отправка страниц на индексацию.</p></div>
+    </div>
+  </section>
 
-      progressBar.style.width = (ratio * 100) + '%';
+  <section id="price">
+    <h2>Цены</h2>
+    <div class="prices">
+      <div class="row"><h3>Нарезки</h3><p>Оформление экранов для нарезок.</p><span class="sum">от 150 грн</span></div>
+      <div class="row"><h3>Сайт</h3><p>Страница под вашу задачу, с адаптацией под телефон.</p><span class="sum">от 150 грн</span></div>
+      <div class="row"><h3>Поиск Google</h3><p>Мета-теги, Search Console, индексация.</p><span class="sum">от 150 грн</span></div>
+    </div>
+    <p class="note">«От» значит, что итоговая сумма зависит от задачи. Напишите, что нужно, и я назову цену до начала работы.</p>
+  </section>
 
-      const rotY = Math.sin(ratio * Math.PI * 2) * 11;
-      const rotX = 6 - ratio * 12;
-      const lift = Math.sin(ratio * Math.PI * 3) * 10;
-      rig.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(${lift.toFixed(2)}px)`;
+  <section id="contact">
+    <h2>Связь</h2>
+    <p style="max-width:28em">Опишите задачу в Telegram или позвоните. Отвечу и скажу, сколько это стоит.</p>
+    <div class="links">
+      <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Telegram <span>@lvzhweb</span></a>
+      <a href="tel:+16068981028">Телефон <span>+1 606 898 1028</span></a>
+    </div>
+  </section>
+</main>
 
-      tile1.style.transform = `translateY(${(Math.sin(ratio * 8) * 6).toFixed(1)}px)`;
-      tile2.style.transform = `translateY(${(Math.cos(ratio * 8) * 6).toFixed(1)}px)`;
-      tile3.style.transform = `translateY(${(Math.sin(ratio * 8 + 1.5) * 6).toFixed(1)}px)`;
+<footer><span>lvzhweb</span><span>Сайты, нарезки, поиск Google — от 150 грн</span></footer>
 
-      const focusY = window.innerHeight * 0.45;
-      let current = chapters[0];
-      let minD = Infinity;
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('bar');
+  var prog = 0, mx = 0, my = 0;
 
-      chapters.forEach((ch) => {
-        const r = ch.getBoundingClientRect();
-        const mid = r.top + r.height / 2;
-        const d = Math.abs(mid - focusY);
-        if (d < minD) {
-          minD = d;
-          current = ch;
-        }
-      });
+  function onScroll(){
+    var m = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    prog = Math.min(1, Math.max(0, scrollY / m));
+    bar.style.width = (prog * 100).toFixed(1) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  addEventListener('pointermove', function(e){ mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; }, {passive:true});
 
-      chapters.forEach((ch) => ch.classList.toggle('active', ch === current));
+  if (!window.THREE) return;
+  var canvas = document.getElementById('gl'), renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true}); } catch(e){ return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
-      if (current) {
-        rigTag.textContent = current.dataset.tag;
-        rigPrice.textContent = current.dataset.price;
-        rigTitle.textContent = current.dataset.title;
-        rigText.textContent = current.dataset.text;
-        meterFill.style.width = current.dataset.meter;
-      }
+  var scene = new THREE.Scene();
+  var cam = new THREE.PerspectiveCamera(45, 1, .1, 200);
+  cam.position.set(0, 0, 12);
+
+  /* Процедурная чёрно-белая текстура планеты */
+  function hash(x, y){ var n = Math.sin(x*127.1 + y*311.7) * 43758.5453; return n - Math.floor(n); }
+  function noise(x, y){
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var u = xf*xf*(3-2*xf), v = yf*yf*(3-2*yf);
+    var a = hash(xi,yi), b = hash(xi+1,yi), c = hash(xi,yi+1), d = hash(xi+1,yi+1);
+    return a + (b-a)*u + (c-a)*v + (a-b-c+d)*u*v;
+  }
+  function fbm(x, y){ var s = 0, a = .5; for (var o = 0; o < 5; o++){ s += a*noise(x, y); x *= 2.02; y *= 2.02; a *= .5; } return s; }
+
+  var W = 1024, H = 512, tc = document.createElement('canvas'); tc.width = W; tc.height = H;
+  var tctx = tc.getContext('2d'), img = tctx.createImageData(W, H);
+  for (var y = 0; y < H; y++){
+    for (var x = 0; x < W; x++){
+      var u = x / W * 8, v = y / H * 4;
+      var bands = Math.sin(v * 5 + fbm(u*.6, v*.6) * 4) * .5 + .5;
+      var land = fbm(u, v);
+      var g = land > .55 ? .55 + (land - .55) * 1.6 : .08 + bands * .28 + land * .2;
+      g = Math.max(0, Math.min(1, g)) * 255;
+      var i = (y * W + x) * 4;
+      img.data[i] = img.data[i+1] = img.data[i+2] = g; img.data[i+3] = 255;
     }
+  }
+  tctx.putImageData(img, 0, 0);
+  var tex = new THREE.CanvasTexture(tc);
+  tex.anisotropy = 4;
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  </script>
+  var sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-6, 3, 6); scene.add(sun);
+  scene.add(new THREE.AmbientLight(0xffffff, .06));
+
+  var planet = new THREE.Mesh(
+    new THREE.SphereGeometry(3, 96, 96),
+    new THREE.MeshStandardMaterial({map:tex, roughness:.92, metalness:0, bumpMap:tex, bumpScale:.6})
+  );
+  var group = new THREE.Group(); group.add(planet);
+
+  /* Тонкая атмосфера */
+  var atm = new THREE.Mesh(
+    new THREE.SphereGeometry(3.12, 64, 64),
+    new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.05, side:THREE.BackSide})
+  );
+  group.add(atm);
+
+  /* Кольцо */
+  var ring = new THREE.Mesh(
+    new THREE.RingGeometry(4.2, 5.6, 128, 1),
+    new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.22, side:THREE.DoubleSide})
+  );
+  ring.rotation.x = Math.PI/2 - .35; ring.rotation.y = .2;
+  group.add(ring);
+  var ring2 = new THREE.Mesh(
+    new THREE.RingGeometry(5.9, 6.0, 128, 1),
+    new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.4, side:THREE.DoubleSide})
+  );
+  ring2.rotation.copy(ring.rotation); group.add(ring2);
+
+  /* Спутник */
+  var moon = new THREE.Mesh(
+    new THREE.SphereGeometry(.45, 48, 48),
+    new THREE.MeshStandardMaterial({color:0xd4d4d4, roughness:1, bumpMap:tex, bumpScale:.8})
+  );
+  scene.add(moon);
+
+  /* Звёзды */
+  var N = 1400, p = new Float32Array(N*3);
+  for (var k = 0; k < N; k++){
+    var r = 40 + Math.random()*60, th = Math.random()*6.2832, ph = Math.acos(2*Math.random()-1);
+    p[k*3] = r*Math.sin(ph)*Math.cos(th); p[k*3+1] = r*Math.sin(ph)*Math.sin(th); p[k*3+2] = r*Math.cos(ph);
+  }
+  var sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  var stars = new THREE.Points(sg, new THREE.PointsMaterial({color:0xffffff, size:.22, sizeAttenuation:true, transparent:true, opacity:.8}));
+  scene.add(stars);
+
+  scene.add(group);
+
+  function place(){
+    var w = innerWidth, h = innerHeight, narrow = w < 720;
+    renderer.setSize(w, h, false);
+    cam.aspect = w/h;
+    cam.position.z = narrow ? 16 : 12;
+    cam.updateProjectionMatrix();
+  }
+  addEventListener('resize', place); place();
+
+  var t = 0;
+  function frame(){
+    requestAnimationFrame(frame);
+    if (!reduce) t += .004;
+    var narrow = innerWidth < 720;
+
+    /* планета справа, при прокрутке плавно плывёт и поворачивается */
+    var baseX = narrow ? 0 : 4.6;
+    var targetX = baseX - Math.sin(prog * Math.PI) * (narrow ? 0 : 3.2);
+    var targetY = (narrow ? 3.2 : 0) + (prog - .5) * 2;
+    group.position.x += (targetX - group.position.x) * .06;
+    group.position.y += (targetY - group.position.y) * .06;
+    var s = 1 + Math.sin(prog * Math.PI) * .22;
+    group.scale.setScalar(s);
+
+    planet.rotation.y = t * 2 + prog * Math.PI * 4;
+    planet.rotation.x = .25 + my * .25;
+    group.rotation.z = -.2 + prog * .5;
+    group.rotation.y = mx * .3;
+
+    var a = t * 6 + prog * Math.PI * 6;
+    moon.position.set(
+      group.position.x + Math.cos(a) * 7.2 * s,
+      group.position.y + Math.sin(a * .8) * 1.4 * s,
+      Math.sin(a) * 7.2 * s
+    );
+    moon.rotation.y += .01;
+
+    stars.rotation.y = t * .08 + prog * .6;
+    stars.rotation.x = prog * .3;
+
+    cam.position.x += (mx * 1.2 - cam.position.x) * .04;
+    cam.position.y += (-my * .8 - cam.position.y) * .04;
+    cam.lookAt(0, 0, 0);
+    renderer.render(scene, cam);
+  }
+  frame();
+})();
+</script>
 </body>
 </html>
