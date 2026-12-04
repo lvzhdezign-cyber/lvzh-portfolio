@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LVZH STUDIO — Портфолио сайтов и приложений</title>
-  <meta name="description" content="Портфолио работ LVZH STUDIO: минималистичные сайты для бизнеса, визитки и веб-инструменты под заказ." />
-  <meta name="robots" content="index, follow" />
-  <meta name="google-site-verification" content="ggynbtSsoNecYUxSoXFn6CmPByeO12Djfx4bUUMWkZQ"
-
-  <meta property="og:title" content="LVZH STUDIO — Портфолио сайтов и приложений" />
-  <meta property="og:description" content="Примеры работ, форматы проектов и связь для заказа сайта или приложения." />
-  <meta property="og:type" content="website" />
-
+  <meta name="google-site-verification" content="ggynbtSsoNecYUxSoXFn6CmPBye012Djfx4bUUMWkZQ" />
+  <meta name="description" content="LVZH STUDIO — создание ярких сайтов, лендингов, утилит и игр под ключ с выводом в поиск." />
+  <title>LVZH STUDIO — Сайты, приложения и индексация в поиске</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0e1015;
-      --surface: #151821;
-      --surface-2: #1b202c;
-      --border: #252b3b;
-      --text: #eef1f6;
-      --muted: #949bad;
-      --accent: #5b7cfa;
-      --accent-soft: rgba(91, 124, 250, 0.14);
+      --bg: #080712;
+      --surface: #121024;
+      --surface-2: #191633;
+      --text: #f7f6ff;
+      --muted: #b0accf;
+      --pink: #ff3cac;
+      --cyan: #00f5d4;
+      --yellow: #ffe600;
+      --violet: #784ba0;
+      --border: rgba(255, 255, 255, 0.12);
+      --glow-pink: 0 0 28px rgba(255, 60, 172, 0.45);
+      --glow-cyan: 0 0 28px rgba(0, 245, 212, 0.35);
+      --radius: 24px;
     }
 
     * {
@@ -39,378 +37,772 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      font-size: 15px;
+      overflow-x: hidden;
+      line-height: 1.55;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 60, 172, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(0, 245, 212, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 80%, rgba(120, 75, 160, 0.22), transparent 45%);
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatBlob 9s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 280px;
+      height: 280px;
+      background: rgba(255, 60, 172, 0.22);
+      top: 8%;
+      left: -60px;
+    }
+
+    .blob-2 {
+      width: 320px;
+      height: 320px;
+      background: rgba(0, 245, 212, 0.16);
+      bottom: 10%;
+      right: -80px;
+      animation-delay: -3s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -28px) scale(1.1); }
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
     }
 
+    /* Header */
     header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(14, 16, 21, 0.92);
       position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(8px);
+      top: 12px;
+      z-index: 50;
+      margin-top: 14px;
     }
 
-    .nav {
-      height: 64px;
+    .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(18, 16, 36, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.4px;
-      color: var(--text);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
       text-decoration: none;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--pink), var(--yellow));
+      color: #080712;
+      box-shadow: var(--glow-pink);
     }
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .nav-links a {
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .hero {
-      padding: 72px 0 56px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(91, 124, 250, 0.35);
-      color: #b7c6ff;
-      font-size: 12px;
-      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn.active {
+      color: #080712;
+      background: linear-gradient(135deg, var(--cyan), #72efdd);
+      border-color: transparent;
+      box-shadow: var(--glow-cyan);
+      transform: translateY(-1px);
+    }
+
+    .tg-top-btn {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--pink), #ff7eb3);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: var(--glow-pink);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tg-top-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 230, 0, 0.12);
+      border: 1px solid rgba(255, 230, 0, 0.35);
+      color: var(--yellow);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(255, 230, 0, 0); }
+      50% { box-shadow: 0 0 20px rgba(255, 230, 0, 0.25); }
     }
 
     h1 {
-      font-size: clamp(30px, 5vw, 46px);
-      line-height: 1.15;
-      font-weight: 700;
-      max-width: 720px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.7rem);
+      line-height: 1.06;
+      margin-bottom: 16px;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, var(--pink), var(--yellow), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 620px;
-      font-size: 16px;
+      font-size: 1.04rem;
+      max-width: 600px;
+      margin-bottom: 24px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background: var(--surface-2);
-      border-color: #363f57;
     }
 
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 16px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      color: #fff;
+      box-shadow: var(--glow-pink);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
     }
 
     .btn-primary:hover {
-      background: #496be8;
-      border-color: #496be8;
+      transform: translateY(-3px);
     }
 
-    section {
-      padding: 52px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-title {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 16px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 245, 212, 0.35);
       cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .filter-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--text);
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      background: rgba(0, 245, 212, 0.12);
     }
 
-    .grid {
+    /* Live Card in Hero */
+    .showcase-card {
+      background: linear-gradient(160deg, rgba(25, 22, 51, 0.95), rgba(14, 12, 29, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      animation: cardFloat 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardFloat {
+      0% { transform: translateY(0px) rotate(-0.6deg); }
+      100% { transform: translateY(-10px) rotate(0.8deg); }
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      display: inline-block;
+      margin-right: 6px;
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .mini-screen {
+      background: #090814;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
+    }
+
+    .mini-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin: 4px 4px 0 0;
+      background: rgba(255, 60, 172, 0.16);
+      color: #ff99d6;
+      border: 1px solid rgba(255, 60, 172, 0.35);
+    }
+
+    /* Tab Panels */
+    .panel-section {
+      padding: 18px 0 64px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.38s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .card-tag {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 500;
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--cyan);
+    }
+
+    .tag.pink {
+      background: rgba(255, 60, 172, 0.16);
+      color: #ff85cb;
+    }
+
+    .tag.yellow {
+      background: rgba(255, 230, 0, 0.15);
+      color: var(--yellow);
     }
 
     .card h3 {
-      font-size: 17px;
-      font-weight: 600;
-      margin-top: 4px;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 0.94rem;
     }
 
-    .card-link {
-      color: #9ab0ff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
+    .price-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: var(--yellow);
+      margin: 10px 0 12px;
     }
 
-    .card-link:hover {
-      text-decoration: underline;
+    .list-clean {
+      list-style: none;
+      margin: 12px 0 18px;
+      display: grid;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.92rem;
     }
 
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
+    .list-clean li::before {
+      content: "⚡ ";
+      color: var(--cyan);
+    }
+
+    .featured-price {
+      border: 2px solid var(--pink);
+      box-shadow: var(--glow-pink);
+      background: linear-gradient(170deg, rgba(255, 60, 172, 0.12), var(--surface));
+    }
+
+    /* Contact Box */
+    .contact-hero {
+      background: linear-gradient(135deg, rgba(255, 60, 172, 0.16), rgba(0, 245, 212, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact-chip {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    .copy-btn {
+      background: var(--surface-2);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 230, 0, 0.35);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 230, 0, 0.14);
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0;
+      padding: 24px 0 36px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .hidden {
-      display: none;
+    @media (max-width: 860px) {
+      .hero, .contact-hero {
+        grid-template-columns: 1fr;
+      }
+      .nav-bar {
+        border-radius: 24px;
+        flex-wrap: wrap;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
   <header>
-    <div class="container nav">
-      <a class="brand" href="#">LVZH STUDIO</a>
-      <nav class="nav-links">
-        <a href="#works">Работы</a>
-        <a href="#services">Услуги</a>
-        <a href="#contact">Связаться</a>
-      </nav>
+    <div class="container">
+      <div class="nav-bar">
+        <a href="#top" class="brand" onclick="switchTab('about')">
+          LVZH STUDIO <span class="brand-badge">LIVE</span>
+        </a>
+        <nav class="nav-links" aria-label="Разделы сайта">
+          <button class="tab-btn active" data-tab="about" onclick="switchTab('about')">Обо мне</button>
+          <button class="tab-btn" data-tab="projects" onclick="switchTab('projects')">Проекты</button>
+          <button class="tab-btn" data-tab="pricing" onclick="switchTab('pricing')">Сколько стоит сайт в поиске</button>
+          <button class="tab-btn" data-tab="contact" onclick="switchTab('contact')">Telegram и связь</button>
+        </nav>
+        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="tg-top-btn">
+          Написать @lvzhweb
+        </a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="container hero">
-      <span class="badge">Портфолио работ</span>
-      <h1>Аккуратные сайты для бизнеса и веб-инструменты под задачи</h1>
-      <p>
-        Примеры моих проектов: страницы-визитки с меню и ценами, аккуратные лендинги и удобные веб-интерфейсы.
-        Подходит, чтобы показать заказчику готовый пример до старта работы.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#works">Смотреть работы</a>
-        <a class="btn" href="#contact">Написать</a>
-      </div>
-    </div>
-
-    <section id="works">
-      <div class="container">
-        <h2 class="section-title">Примеры работ</h2>
-        <p class="section-sub">Выбери фильтр, чтобы посмотреть проекты по категориям</p>
-
-        <div class="filters">
-          <button class="filter-btn active" data-filter="all" type="button">Все</button>
-          <button class="filter-btn" data-filter="site" type="button">Сайты</button>
-          <button class="filter-btn" data-filter="app" type="button">Инструменты</button>
-        </div>
-
-        <div class="grid">
-          <article class="card" data-type="site">
-            <div>
-              <div class="card-tag">Сайт-визитка · Локальный бизнес</div>
-              <h3>Кофейня — меню, цены и адрес</h3>
-              <p>Понятная страница с напитками и едой, ценами, режимом работы и кнопкой маршрута на карте.</p>
-            </div>
-            <a class="card-link" href="#contact">Запросить пример →</a>
-          </article>
-
-          <article class="card" data-type="app">
-            <div>
-              <div class="card-tag">Веб-интерфейс · Монтаж и клипы</div>
-              <h3>LVZH CUTS — студия нарезок</h3>
-              <p>Интерфейс с выбором пропорций экрана, фонов, шрифтов, таймкодов и предпросмотром кадра.</p>
-            </div>
-            <a class="card-link" href="#contact">Запросить пример →</a>
-          </article>
-
-          <article class="card" data-type="site">
-            <div>
-              <div class="card-tag">Лендинг · Услуги</div>
-              <h3>Страница мастера или проекта</h3>
-              <p>Аккуратный одностраничник, который хорошо смотрится на телефоне и ПК и быстро открывается.</p>
-            </div>
-            <a class="card-link" href="#contact">Запросить пример →</a>
-          </article>
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">🚀 Индексация Google запущена • Быстрый старт проектов</div>
+        <h1>
+          Делаю <span class="grad-text">яркие сайты</span>, утилиты и игры, которые находят в поиске
+        </h1>
+        <p>
+          LVZH STUDIO собирает сайты под бизнес, карточки услуг, лендинги с меню и ценами, а также софт и игры с живой анимацией и подключением к Google Search Console.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="switchTab('pricing')">Узнать стоимость и поиск</button>
+          <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Открыть Telegram @lvzhweb
+          </a>
+          <a href="tel:+16068981028" class="btn-secondary">+1 606 898 1028</a>
         </div>
       </div>
-    </section>
 
-    <section id="services">
-      <div class="container">
-        <h2 class="section-title">Форматы работы</h2>
-        <p class="section-sub">От аккуратного примера до публикации в интернете</p>
-
-        <div class="grid">
-          <div class="card">
-            <div>
-              <div class="card-tag">01 · Визитки</div>
-              <h3>Сайты для заведений и услуг</h3>
-              <p>Делаю понятные страницы, куда можно направить клиента из карт, соцсетей или мессенджера.</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div>
-              <div class="card-tag">02 · Интерфейсы</div>
-              <h3>Веб-панели и прототипы</h3>
-              <p>Собираю удобные экраны с настройками, списками и предпросмотром под конкретную задачу.</p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div>
-              <div class="card-tag">03 · Публикация</div>
-              <h3>Выкладка и подготовка к поиску</h3>
-              <p>Публикую сайт на бесплатном хостинге, настраиваю заголовки и описание для поисковиков.</p>
-            </div>
-          </div>
+      <aside class="showcase-card">
+        <div class="status-row">
+          <span><span class="dot"></span>LVZH STUDIO • В СЕТИ</span>
+          <span>SEO + UI</span>
         </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box">
+        <div class="mini-screen">
+          <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 6px;">Что уже собрано в студии:</div>
+          <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 10px;">
+            Сайты для локального бизнеса, генераторы/нарезчики видео и анимированные веб-витрины.
+          </p>
+          <span class="mini-pill">Лендинги</span>
+          <span class="mini-pill">Меню и прайсы</span>
+          <span class="mini-pill">Анимации</span>
+          <span class="mini-pill">Google Индекс</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
           <div>
-            <h2 class="section-title" style="margin-bottom:4px;">Связь для заказа</h2>
-            <p class="section-sub" style="margin-bottom:0;">
-              Замени ссылку ниже на свой Telegram (например, <code>https://t.me/твой_ник</code>) перед публикацией.
+            <div style="font-size: 0.78rem; color: var(--muted);">Прямая связь</div>
+            <div style="font-weight: 800; color: var(--cyan);">@lvzhweb</div>
+          </div>
+          <button class="btn-secondary" style="padding: 9px 14px; font-size: 0.85rem;" onclick="switchTab('contact')">
+            Все контакты →
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel-section">
+      <!-- ВКЛАДКА 1: ОБО МНЕ -->
+      <div id="tab-about" class="tab-panel active">
+        <div class="section-head">
+          <h2>Обо мне и подходе LVZH STUDIO</h2>
+          <p>Делаю упор на скорость, живой визуал и понятную структуру, чтобы клиент сразу видел суть и оставлял заявку.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag pink">ВИЗУАЛ И АНИМАЦИЯ</span>
+            <h3>Не скучные шаблоны</h3>
+            <p>
+              Использую динамичные переходы, свечение, карточки и адаптив под телефон, чтобы сайт цеплял с первых секунд и выглядел дорого.
             </p>
           </div>
-          <a class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+          <div class="card">
+            <span class="tag">ПОИСК И ИНДЕКСАЦИЯ</span>
+            <h3>Настройка под выдачу</h3>
+            <p>
+              Прописываю заголовки, описания, мета-теги и подключаю Google Search Console, чтобы страницу можно было находить в поиске.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag yellow">СКОРОСТЬ И ПРАКТИКА</span>
+            <h3>Быстрые итерации</h3>
+            <p>
+              Оперативно собираю прототипы и готовые страницы под реальные задачи: кофейни, локальные сервисы, портфолио и цифровые продукты.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 2: ПРОЕКТЫ -->
+      <div id="tab-projects" class="tab-panel">
+        <div class="section-head">
+          <h2>Примеры проектов и форматов</h2>
+          <p>Готовые решения и концепты, которые можно адаптировать под твой бизнес или задачу.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag pink">БИЗНЕС-ЛЕНДИНГ</span>
+            <h3>Сайт для кофейни с меню и ценами</h3>
+            <p>
+              Страница заведения с позициями меню, ценами, акциями, адресом и быстрой кнопкой заказа или связи в мессенджере.
+            </p>
+            <ul class="list-clean">
+              <li>Карточки напитков и десертов</li>
+              <li>Адаптив под смартфоны гостей</li>
+              <li>Быстрый переход в чат</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">ВИДЕО И ИНСТРУМЕНТЫ</span>
+            <h3>Сервис / интерфейс для нарезок</h3>
+            <p>
+              Концепт удобного приложения для создания коротких вертикальных роликов с текстом, баннерами и сплит-скрином.
+            </p>
+            <ul class="list-clean">
+              <li>Настройка титров и плашек</li>
+              <li>Компоновка экрана 50/50</li>
+              <li>Понятный интерфейс под задачи</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag yellow">ПОРТФОЛИО И ИГРЫ</span>
+            <h3>Витрины, мини-игры и промо</h3>
+            <p>
+              Интерактивные страницы под релизы, игровые прототипы и личные бренды с акцентом на движение и эффекты.
+            </p>
+            <ul class="list-clean">
+              <li>Яркие кнопки и hover-эффекты</li>
+              <li>Подготовка к публикации</li>
+              <li>Прямой лид в Telegram</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 3: СКОЛЬКО СТОИТ САЙТ В ПОИСКЕ -->
+      <div id="tab-pricing" class="tab-panel">
+        <div class="section-head">
+          <h2>Сколько стоит сделать сайт, чтобы его вбивало в поиск</h2>
+          <p>
+            Важно понимать: кнопка «Запросить индексирование» ставит сайт в очередь Google, а чтобы его стабильно искали и находили по запросам — нужны правильные тексты, мета-теги и понятная структура.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">СТАРТ</span>
+            <h3>Сайт-визитка + базовая индексация</h3>
+            <div class="price-num">от $25</div>
+            <p>Подходит, чтобы быстро заявить о себе, дать ссылку клиентам и отправить страницу в индекс Google.</p>
+            <ul class="list-clean">
+              <li>Адаптивная страница под ПК и телефон</li>
+              <li>Title, Description и мета-теги</li>
+              <li>Подключение к Google Search Console</li>
+            </ul>
+            <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="width: 100%; justify-content: center;">
+              Заказать «Старт»
+            </a>
+          </div>
+
+          <div class="card featured-price">
+            <span class="tag pink">ПОПУЛЯРНЫЙ</span>
+            <h3>Сайт под ключ + вывод в поиск</h3>
+            <div class="price-num">от $50</div>
+            <p>Оптимальный вариант для локального бизнеса, услуг или проекта, который должен попадать в поиск по ключевым словам.</p>
+            <ul class="list-clean">
+              <li>Продуманная структура и тексты под запросы</li>
+              <li>Анимации, блоки услуг/меню и контакты</li>
+              <li>Настройка индексации и проверка в поиске</li>
+            </ul>
+            <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%; justify-content: center;">
+              Заказать «Под ключ»
+            </a>
+          </div>
+
+          <div class="card">
+            <span class="tag yellow">ПРО / КАСТОМ</span>
+            <h3>Многоблочный сайт + кастомный функционал</h3>
+            <div class="price-num">от $90</div>
+            <p>Для проектов с расширенным каталогом, интерактивными модулями, кастомной графикой и плотной SEO-подготовкой.</p>
+            <ul class="list-clean">
+              <li>Индивидуальный дизайн и анимации</li>
+              <li>Детальная проработка разделов и FAQ</li>
+              <li>Сопровождение запуска и правок</li>
+            </ul>
+            <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="width: 100%; justify-content: center;">
+              Обсудить «Про»
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 4: TELEGRAM И СВЯЗЬ -->
+      <div id="tab-contact" class="tab-panel">
+        <div class="section-head">
+          <h2>Telegram и прямая связь</h2>
+          <p>Пиши напрямую в Telegram или звони по номеру — обсудим задачу, сроки и бюджет без лишних форм.</p>
+        </div>
+        <div class="contact-hero">
+          <div>
+            <span class="tag pink">БЫСТРЫЙ ОТВЕТ</span>
+            <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.7rem; margin-bottom: 10px;">
+              Готов сделать сайт или обсудить проект?
+            </h3>
+            <p style="color: var(--muted); margin-bottom: 18px;">
+              Скинь в Telegram, какой нужен сайт, пример дизайна или ссылку на свой бизнес — скажу по срокам и стоимости.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Перейти в Telegram @lvzhweb
+              </a>
+              <a href="tel:+16068981028" class="btn-secondary">
+                Позвонить +1 606 898 1028
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="contact-chip">
+              <div>
+                <div style="font-size: 0.78rem; color: var(--muted);">Telegram</div>
+                <div style="font-weight: 800; color: var(--cyan);">@lvzhweb</div>
+              </div>
+              <button class="copy-btn" onclick="copyText('@lvzhweb', this)">Копировать</button>
+            </div>
+
+            <div class="contact-chip">
+              <div>
+                <div style="font-size: 0.78rem; color: var(--muted);">Телефон</div>
+                <div style="font-weight: 800; color: var(--yellow);">+1 606 898 1028</div>
+              </div>
+              <button class="copy-btn" onclick="copyText('+1 606 898 1028', this)">Копировать</button>
+            </div>
+
+            <div class="contact-chip" style="margin-bottom: 0;">
+              <div>
+                <div style="font-size: 0.78rem; color: var(--muted);">Адрес портфолио</div>
+                <div style="font-weight: 700; font-size: 0.85rem; word-break: break-all;">
+                  https://lvzhdezign-cyber.github.io/lvzh-portfolio/
+                </div>
+              </div>
+              <button class="copy-btn" onclick="copyText('https://lvzhdezign-cyber.github.io/lvzh-portfolio/', this)">Копировать</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      LVZH STUDIO · Портфолио работ
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; width: 100%;">
+      <div>© 2026 LVZH STUDIO — Сайты, приложения и индексация в поиске</div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: none; font-weight: 700;">@lvzhweb</a>
+        <a href="tel:+16068981028" style="color: var(--yellow); text-decoration: none; font-weight: 700;">+1 606 898 1028</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const workCards = document.querySelectorAll('#works .card');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.dataset.filter;
-        workCards.forEach((card) => {
-          const matches = filter === 'all' || card.dataset.type === filter;
-          card.classList.toggle('hidden', !matches);
-        });
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
-    });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+      });
+    }
+
+    function copyText(value, buttonEl) {
+      navigator.clipboard.writeText(value).then(() => {
+        const oldText = buttonEl.textContent;
+        buttonEl.textContent = 'Скопировано!';
+        setTimeout(() => {
+          buttonEl.textContent = oldText;
+        }, 1600);
+      });
+    }
   </script>
 </body>
 </html>
