@@ -10,12 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root {
   --bg: #000;
   --fg: #fff;
-  --mid: #b4b4b4;
-  --dim: #7a7a7a;
+  --mid: #b8b8b8;
+  --dim: #7e7e7e;
   --line: rgba(255, 255, 255, .16);
   --lime: #c8ff1a;
   color-scheme: dark;
@@ -23,10 +24,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 96px;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   background: var(--bg);
@@ -40,11 +38,11 @@ body {
 }
 
 a { color: inherit; }
+button { font-family: inherit; }
 
-:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 4px;
-}
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+
+::selection { background: var(--lime); color: #000; text-shadow: none; }
 
 /* ===== Экран загрузки ===== */
 .loader {
@@ -69,7 +67,7 @@ a { color: inherit; }
   font-weight: 900;
   font-size: clamp(1.6rem, 6vw, 2.6rem);
 }
-.loader .mark svg { width: 44px; height: 44px; }
+.loader .mark svg { width: 44px; height: 44px; animation: spin 2.4s ease-in-out infinite; }
 .loader .track {
   width: min(260px, 60vw);
   height: 3px;
@@ -86,6 +84,7 @@ a { color: inherit; }
 }
 @keyframes fill { to { width: 100%; } }
 @keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
+@keyframes spin { 0%, 60% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
 
 /* ===== Фон ===== */
 #gl {
@@ -125,14 +124,9 @@ a { color: inherit; }
   height: 3px;
   z-index: 70;
 }
-.rail i {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--lime);
-}
+.rail i { display: block; height: 100%; width: 0; background: var(--lime); }
 
-/* ===== Шапка (тёмная, с размытием) ===== */
+/* ===== Шапка ===== */
 header {
   position: fixed;
   top: 0;
@@ -144,7 +138,7 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  background: rgba(0, 0, 0, .82);
+  background: rgba(0, 0, 0, .84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -159,7 +153,8 @@ header {
   font-size: 1.05rem;
   letter-spacing: -.01em;
 }
-.logo svg { width: 28px; height: 28px; flex: none; }
+.logo svg { width: 28px; height: 28px; flex: none; transition: transform .5s; }
+.logo:hover svg { transform: rotate(180deg) scale(1.1); }
 nav {
   display: flex;
   gap: 26px;
@@ -169,18 +164,21 @@ nav {
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-nav a {
-  text-decoration: none;
-  color: var(--mid);
-  transition: color .2s;
-}
-nav a:hover { color: #fff; }
-nav .tg {
-  color: #000;
+nav a { text-decoration: none; color: var(--mid); position: relative; transition: color .2s; }
+nav a:not(.tg)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
   background: var(--lime);
-  padding: 10px 18px;
-  border-radius: 999px;
+  transform: scaleX(0);
+  transition: transform .3s;
 }
+nav a:hover, nav a.on { color: #fff; }
+nav a.on::after, nav a:hover::after { transform: scaleX(1); }
+nav .tg { color: #000; background: var(--lime); padding: 10px 18px; border-radius: 999px; }
 nav .tg:hover { color: #000; filter: brightness(1.08); }
 
 /* ===== Общее ===== */
@@ -192,7 +190,6 @@ section {
   padding: 150px 0 110px;
 }
 
-/* заголовки: чёрная обводка, чтобы читались поверх 3D */
 h2 {
   font-family: 'Unbounded', sans-serif;
   font-weight: 900;
@@ -200,26 +197,21 @@ h2 {
   line-height: 1.05;
   letter-spacing: -.02em;
   text-transform: uppercase;
-  margin-bottom: 34px;
+  margin-bottom: 20px;
   -webkit-text-stroke: 7px #000;
   paint-order: stroke fill;
   text-shadow: 0 6px 30px rgba(0, 0, 0, .9);
 }
 h2 em { font-style: normal; color: var(--lime); }
 
-/* обычный текст: тёмный контур */
-p, .facts span, .feat p, .step p, .plan p, .plan li, .faq details p, .note, .cap, .hint, .links span {
+p, .facts span, .feat p, .step p, .plan p, .plan li, .faq details p, .note, .cap, .links span, .opt span {
   color: var(--mid);
   text-shadow: 0 0 4px #000, 0 0 10px #000, 0 0 18px #000, 0 1px 2px #000;
 }
 p + p { margin-top: 18px; }
+.sub { max-width: 36em; margin-bottom: 44px; font-size: 1.05rem; }
 
-.btns {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
+.btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 .btn {
   display: inline-block;
   text-decoration: none;
@@ -230,17 +222,27 @@ p + p { margin-top: 18px; }
   padding: 16px 30px;
   border-radius: 999px;
   border: 1.5px solid var(--lime);
-  transition: .25s;
+  transition: background .25s, color .25s, transform .2s;
   text-shadow: none;
+  cursor: pointer;
 }
 .btn.solid { background: var(--lime); color: #000; }
 .btn.solid:hover { background: #000; color: var(--lime); }
 .btn.line { color: var(--lime); background: rgba(0, 0, 0, .7); }
 .btn.line:hover { background: var(--lime); color: #000; }
 
-.tilt {
-  transition: transform .18s ease-out, border-color .25s;
-  will-change: transform;
+.tilt { transition: transform .18s ease-out, border-color .25s, box-shadow .3s; will-change: transform; }
+
+/* ===== Появление при прокрутке ===== */
+.js .rv { opacity: 0; }
+.js .rv.in { animation: pop .85s var(--d, 0s) cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes pop {
+  from { opacity: 0; transform: perspective(900px) translateY(46px) rotateX(16deg) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes up {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ===== Главный экран ===== */
@@ -252,7 +254,7 @@ p + p { margin-top: 18px; }
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding-top: 130px;
+  padding: 120px 0 60px;
 }
 #big {
   font-family: 'Unbounded', sans-serif;
@@ -262,35 +264,84 @@ p + p { margin-top: 18px; }
   letter-spacing: -.03em;
   color: #fff;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: transform .18s ease-out;
   will-change: transform;
-  animation: rise 1s .5s cubic-bezier(.2, .8, .2, 1) both;
+  user-select: none;
+  -webkit-user-select: none;
 }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(40px) scale(.96); }
-  to { opacity: 1; }
+#big .ch { display: inline-block; animation: letter .9s cubic-bezier(.2, .9, .2, 1) both; }
+@keyframes letter {
+  from { opacity: 0; transform: translateY(70px) rotateX(-80deg); }
+  to { opacity: 1; transform: none; }
 }
-.hero p.lead {
-  max-width: 30em;
-  margin: 40px auto;
-  font-size: clamp(1rem, 2vw, 1.2rem);
+.hero-card {
+  margin-top: 44px;
+  width: min(660px, 100%);
+  padding: 30px 32px 34px;
+  border-radius: 30px;
+  background: rgba(0, 0, 0, .82);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: up 1s 1.3s cubic-bezier(.2, .8, .2, 1) both;
 }
-.hint {
-  margin-top: 54px;
-  font-size: .78rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+.hero-card .lead {
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  color: #ececec;
+  text-shadow: none;
+  margin-bottom: 26px;
+}
+.chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+.chips span {
+  font-weight: 700;
+  font-size: .82rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 255, 26, .45);
+  background: rgba(200, 255, 26, .08);
+  color: var(--lime);
+  animation: up .7s both;
+}
+.chips span:nth-child(1) { animation-delay: 1.7s; }
+.chips span:nth-child(2) { animation-delay: 1.8s; }
+.chips span:nth-child(3) { animation-delay: 1.9s; }
+.cue {
+  margin-top: 34px;
+  width: 26px;
+  height: 42px;
+  border: 2px solid var(--mid);
+  border-radius: 14px;
+  position: relative;
+  animation: up .8s 2.1s both;
+}
+.cue::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--lime);
+  animation: cue 1.6s infinite;
+}
+@keyframes cue {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
 }
 
-/* ===== Бегущая строка ===== */
+/* ===== Бегущие строки ===== */
 .marq {
   position: relative;
   z-index: 5;
   overflow: hidden;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: rgba(0, 0, 0, .85);
-  padding: 18px 0;
+  background: rgba(0, 0, 0, .88);
+  padding: 16px 0;
 }
 .marq div {
   display: flex;
@@ -304,14 +355,15 @@ p + p { margin-top: 18px; }
 }
 .marq span { margin-right: 44px; }
 .marq span:nth-child(even) { color: var(--lime); }
+.marq .row2 { animation-direction: reverse; animation-duration: 38s; margin-top: 8px; font-size: clamp(1rem, 2.4vw, 1.5rem); }
+.marq .row2 span { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+.marq .row2 span:nth-child(even) { color: transparent; -webkit-text-stroke-color: var(--lime); }
+.marq:hover div { animation-play-state: paused; }
 @keyframes marq { to { transform: translateX(-50%); } }
 
-/* ===== Тёмные подложки под текстом ===== */
-.about .txt,
-.facts,
-.faq,
-.links {
-  background: rgba(0, 0, 0, .62);
+/* ===== Тёмные подложки ===== */
+.about .txt, .facts, .faq, .links {
+  background: rgba(0, 0, 0, .64);
   border-radius: 24px;
   padding-left: 26px;
   padding-right: 26px;
@@ -320,20 +372,11 @@ p + p { margin-top: 18px; }
 }
 
 /* ===== Обо мне ===== */
-.about {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 64px;
-  align-items: start;
-}
+.about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
 .about .txt { padding-top: 34px; padding-bottom: 34px; }
 .about .txt h2 { margin-bottom: 26px; }
-.about .txt p { font-size: 1.08rem; color: #dcdcdc; }
-.facts { border-top: 0; }
-.facts div {
-  padding: 26px 0;
-  border-bottom: 1px solid var(--line);
-}
+.about .txt p { font-size: 1.08rem; color: #e0e0e0; }
+.facts div { padding: 26px 0; border-bottom: 1px solid var(--line); }
 .facts div:last-child { border-bottom: 0; }
 .facts b {
   display: block;
@@ -344,38 +387,25 @@ p + p { margin-top: 18px; }
 }
 .facts span { font-size: .95rem; }
 
-/* ===== Проекты (3D-экраны) ===== */
-#work {
-  min-height: 180vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.types {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 6px;
-}
+/* ===== Проекты ===== */
+#work { min-height: 180vh; display: flex; flex-direction: column; justify-content: space-between; }
+.types { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
 .types span {
   padding: 11px 20px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(0, 0, 0, .75);
+  background: rgba(0, 0, 0, .78);
   font-weight: 700;
   font-size: .9rem;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  transition: border-color .25s, color .25s;
 }
+.types span:hover { border-color: var(--lime); color: var(--lime); }
 .cap { font-size: .85rem; margin-top: 18px; }
 
 /* ===== Что входит ===== */
-.feats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 40px;
-}
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
 .feat {
   padding: 30px 26px;
   border: 1px solid var(--line);
@@ -383,12 +413,7 @@ p + p { margin-top: 18px; }
   background: rgba(8, 8, 8, .9);
 }
 .feat:hover { border-color: rgba(200, 255, 26, .55); }
-.feat h3 {
-  font-family: 'Unbounded', sans-serif;
-  font-size: 1.05rem;
-  margin-bottom: 10px;
-  line-height: 1.25;
-}
+.feat h3 { font-family: 'Unbounded', sans-serif; font-size: 1.05rem; margin-bottom: 10px; line-height: 1.25; }
 .feat h3::before {
   content: "";
   display: inline-block;
@@ -397,36 +422,19 @@ p + p { margin-top: 18px; }
   border-radius: 50%;
   background: var(--lime);
   margin-right: 10px;
+  animation: beat 2.2s ease-in-out infinite;
 }
+@keyframes beat { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 255, 26, .6); } 50% { box-shadow: 0 0 0 7px rgba(200, 255, 26, 0); } }
 .feat p { font-size: .94rem; }
 
 /* ===== Как я работаю ===== */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-top: 40px;
-}
-.step {
-  padding: 30px 24px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: rgba(8, 8, 8, .9);
-}
+.line { height: 3px; background: var(--line); border-radius: 3px; margin-top: 40px; overflow: hidden; }
+.line i { display: block; height: 100%; width: 0; background: var(--lime); box-shadow: 0 0 14px var(--lime); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
+.step { padding: 30px 24px; border: 1px solid var(--line); border-radius: 24px; background: rgba(8, 8, 8, .9); }
 .step:hover { border-color: var(--lime); }
-.step b {
-  font-family: 'Unbounded', sans-serif;
-  font-weight: 900;
-  font-size: 2.6rem;
-  line-height: 1;
-  color: var(--lime);
-}
-.step h3 {
-  font-family: 'Unbounded', sans-serif;
-  font-size: 1.05rem;
-  margin: 16px 0 10px;
-  line-height: 1.25;
-}
+.step b { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--lime); }
+.step h3 { font-family: 'Unbounded', sans-serif; font-size: 1.05rem; margin: 16px 0 10px; line-height: 1.25; }
 .step p { font-size: .94rem; }
 
 /* ===== Цены ===== */
@@ -444,15 +452,43 @@ p + p { margin-top: 18px; }
   white-space: nowrap;
   line-height: 1;
 }
-#price h2, #price .sub { position: relative; }
-.sub { max-width: 34em; margin-bottom: 52px; }
-.plans {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  position: relative;
-  align-items: stretch;
+#price h2, #price .sub, .picker, .plans, .note { position: relative; }
+
+.picker { margin-bottom: 44px; }
+.picker .q { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; margin-bottom: 18px; }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.opt {
+  text-align: left;
+  padding: 22px 22px;
+  border-radius: 22px;
+  background: rgba(8, 8, 8, .92);
+  border: 1.5px solid var(--line);
+  color: #fff;
+  cursor: pointer;
+  transition: border-color .25s, background .25s, transform .2s;
 }
+.opt b { display: block; font-family: 'Unbounded', sans-serif; font-size: .98rem; margin-bottom: 6px; line-height: 1.25; }
+.opt span { font-size: .9rem; }
+.opt:hover { border-color: rgba(200, 255, 26, .6); transform: translateY(-4px); }
+.opt.on { border-color: var(--lime); background: rgba(200, 255, 26, .1); }
+.result {
+  margin-top: 18px;
+  padding: 22px 28px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, .82);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.result small { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); text-shadow: none; }
+.result .rn { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1.25rem; }
+.result .rp { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 2.4rem; color: var(--lime); line-height: 1; }
+.result .rp span { font-size: 1rem; margin-left: 6px; color: var(--mid); text-shadow: none; }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
 .plan {
   display: flex;
   flex-direction: column;
@@ -462,75 +498,44 @@ p + p { margin-top: 18px; }
   border: 1px solid var(--line);
 }
 .plan:hover { border-color: rgba(200, 255, 26, .6); }
-.plan small {
-  font-weight: 700;
-  font-size: .74rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-.plan h3 {
-  font-family: 'Unbounded', sans-serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin: 14px 0 20px;
-  line-height: 1.15;
-}
-.sum {
-  font-family: 'Unbounded', sans-serif;
-  font-weight: 900;
-  font-size: 3.2rem;
-  line-height: 1;
-  letter-spacing: -.03em;
-}
-.sum span {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-left: 8px;
-  color: var(--mid);
-}
+.plan.pick-on { border-color: var(--lime); box-shadow: 0 0 0 2px var(--lime), 0 0 70px rgba(200, 255, 26, .35); }
+.plan small { font-weight: 700; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.plan h3 { font-family: 'Unbounded', sans-serif; font-size: 1.3rem; font-weight: 700; margin: 14px 0 20px; line-height: 1.15; }
+.sum { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 3.2rem; line-height: 1; letter-spacing: -.03em; }
+.sum span { font-size: 1rem; font-weight: 700; margin-left: 8px; color: var(--mid); }
 .plan p { font-size: .95rem; margin: 18px 0; }
-.plan ul {
-  list-style: none;
-  display: grid;
-  gap: 11px;
-  margin: 4px 0 30px;
-  font-size: .93rem;
-  color: #dcdcdc;
-}
-.plan li::before {
-  content: "+";
-  color: var(--lime);
-  font-weight: 900;
-  margin-right: 10px;
-}
+.plan ul { list-style: none; display: grid; gap: 11px; margin: 4px 0 30px; font-size: .93rem; color: #dcdcdc; }
+.plan li::before { content: "+"; color: var(--lime); font-weight: 900; margin-right: 10px; }
 .plan .btn { margin-top: auto; text-align: center; }
 .plan.hl {
+  position: relative;
+  overflow: hidden;
   background: var(--lime);
   color: #000;
   border-color: var(--lime);
   box-shadow: 0 0 80px rgba(200, 255, 26, .28);
 }
-.plan.hl small,
-.plan.hl p,
-.plan.hl ul,
-.plan.hl li,
-.plan.hl .sum span {
-  color: #1c1c1c;
-  text-shadow: none;
+.plan.hl::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: shine 4.5s infinite;
 }
+@keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+.plan.hl small, .plan.hl p, .plan.hl ul, .plan.hl li, .plan.hl .sum span { color: #1c1c1c; text-shadow: none; }
 .plan.hl li::before { color: #000; }
 .plan.hl .btn { background: #000; color: #fff; border-color: #000; }
 .plan.hl .btn:hover { background: transparent; color: #000; }
 .note { margin-top: 30px; font-size: .9rem; }
 
 /* ===== Вопросы ===== */
-.faq {
-  max-width: 860px;
-  margin-top: 34px;
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
+.faq { max-width: 860px; margin-top: 34px; padding-top: 6px; padding-bottom: 6px; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 0; }
 .faq summary {
@@ -545,26 +550,17 @@ p + p { margin-top: 18px; }
   font-weight: 700;
   font-size: 1.02rem;
   line-height: 1.35;
+  transition: color .2s;
 }
+.faq summary:hover { color: var(--lime); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: "+";
-  flex: none;
-  color: var(--lime);
-  font-size: 1.7rem;
-  line-height: 1;
-  transition: transform .25s;
-}
-.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary::after { content: "+"; flex: none; color: var(--lime); font-size: 1.7rem; line-height: 1; transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(135deg); }
+.faq details[open] p { animation: up .4s both; }
 .faq details p { padding: 0 0 26px; max-width: 40em; }
 
 /* ===== Связь ===== */
-.links {
-  max-width: 680px;
-  margin-top: 14px;
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
+.links { max-width: 680px; margin-top: 14px; padding-top: 6px; padding-bottom: 6px; }
 .links a {
   display: flex;
   justify-content: space-between;
@@ -580,11 +576,7 @@ p + p { margin-top: 18px; }
 }
 .links a:last-child { border-bottom: 0; }
 .links a:hover { padding-left: 14px; color: var(--lime); }
-.links span {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 500;
-  font-size: 1rem;
-}
+.links span { font-family: 'Manrope', sans-serif; font-weight: 500; font-size: 1rem; }
 
 footer {
   position: relative;
@@ -622,24 +614,29 @@ footer {
 
 /* ===== Адаптив ===== */
 @media (max-width: 900px) {
-  .steps { grid-template-columns: 1fr 1fr; }
-  .feats { grid-template-columns: 1fr 1fr; }
+  .steps, .feats { grid-template-columns: 1fr 1fr; }
+  .opts { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
-  nav a:not(.tg) { display: none; }
+  nav a:not(.tg):not(.keep) { display: none; }
+  nav { gap: 16px; }
   header { padding-left: 16px; padding-right: 16px; }
   section { padding: 120px 0 80px; }
   .about { grid-template-columns: 1fr; gap: 36px; }
   .plans { grid-template-columns: 1fr; }
   #work { min-height: 150vh; }
   h2 { -webkit-text-stroke-width: 5px; }
+  .hero-card { padding: 24px 20px 28px; }
 }
 @media (max-width: 520px) {
   .steps, .feats { grid-template-columns: 1fr; }
+  .logo { font-size: .95rem; }
+  .result .rp { font-size: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #big { animation: none; transition: none; }
+  .js .rv { opacity: 1; }
+  #big, #big .ch, .hero-card, .chips span, .cue, .cue::after, .plan.hl::after, .feat h3::before, .loader .mark svg { animation: none; }
   .marq div { animation: none; }
   .tilt, .links a, .faq summary::after { transition: none; }
 }
@@ -665,10 +662,10 @@ footer {
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8ff1a"/><path d="M7 9l6 14 3-7 3 7 6-14" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     lvzhweb
   </a>
-  <nav aria-label="Навигация">
+  <nav id="nav" aria-label="Навигация">
     <a href="#about">Обо мне</a>
     <a href="#work">Проекты</a>
-    <a href="#price">Цены</a>
+    <a class="keep" href="#price">Цены</a>
     <a href="#faq">Вопросы</a>
     <a href="#contact">Связь</a>
     <a class="tg" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Telegram</a>
@@ -679,12 +676,15 @@ footer {
 
   <section class="hero">
     <h1 id="big">lvzhweb</h1>
-    <p class="lead">Делаю сайты с 3D и анимациями. Один человек: от идеи до публикации и выхода в Google.</p>
-    <div class="btns">
-      <a class="btn solid" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
-      <a class="btn line" href="#price">Смотреть цены</a>
+    <div class="hero-card">
+      <p class="lead">Делаю сайты с 3D-анимациями для кофеен, услуг, личного бренда и каталогов. Один человек: от идеи до публикации. Цены от 100 грн.</p>
+      <div class="btns">
+        <a class="btn solid mag" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+        <a class="btn line mag" href="#price">Смотреть цены</a>
+      </div>
+      <div class="chips"><span>от 100 грн</span><span>Работаю один</span><span>Под телефон</span></div>
     </div>
-    <div class="hint">Листай вниз</div>
+    <div class="cue" aria-hidden="true"></div>
   </section>
 
   <div class="marq" aria-hidden="true">
@@ -692,16 +692,20 @@ footer {
       <span>Сайты</span><span>✦</span><span>3D</span><span>✦</span><span>Анимации</span><span>✦</span><span>Меню и цены</span><span>✦</span><span>Google</span><span>✦</span>
       <span>Сайты</span><span>✦</span><span>3D</span><span>✦</span><span>Анимации</span><span>✦</span><span>Меню и цены</span><span>✦</span><span>Google</span><span>✦</span>
     </div>
+    <div class="row2">
+      <span>Кофейни</span><span>✦</span><span>Услуги</span><span>✦</span><span>Личный бренд</span><span>✦</span><span>Каталоги</span><span>✦</span><span>Промо</span><span>✦</span>
+      <span>Кофейни</span><span>✦</span><span>Услуги</span><span>✦</span><span>Личный бренд</span><span>✦</span><span>Каталоги</span><span>✦</span><span>Промо</span><span>✦</span>
+    </div>
   </div>
 
   <section id="about">
     <div class="about">
-      <div class="txt">
+      <div class="txt rv">
         <h2>Обо <em>мне</em></h2>
         <p>Я lvzhweb. Всё началось с интереса к тому, как устроены интерфейсы, визуальные эффекты и игровые идеи. Со временем я собрал практику и начал делать сайты под реальные задачи.</p>
         <p>Сейчас делаю сайты для кофеен с меню и ценами, страницы услуг и личного бренда, каталоги и промо-страницы. Они открываются на телефоне и компьютере. Помогаю подтвердить сайт в Google Search Console и отправить его на индексацию.</p>
       </div>
-      <div class="facts">
+      <div class="facts rv">
         <div><b>Работаю один</b><span>Вы общаетесь напрямую со мной, без посредников.</span></div>
         <div><b>3D и анимации</b><span>Сайт реагирует на прокрутку и движения мыши.</span></div>
         <div><b>Выход в поиск</b><span>Мета-теги, Search Console, отправка в индекс.</span></div>
@@ -711,53 +715,69 @@ footer {
 
   <section id="work">
     <div>
-      <h2>Какие сайты <em>делаю</em></h2>
-      <p style="max-width:30em">Листайте вниз: экраны ниже показывают стиль работ.</p>
+      <h2 class="rv">Какие сайты <em>делаю</em></h2>
+      <p class="rv" style="max-width:30em">Листайте вниз: экраны ниже показывают стиль работ.</p>
     </div>
     <div>
       <div class="types">
-        <span>Кофейни: меню и цены</span>
-        <span>Услуги и личный бренд</span>
-        <span>Каталоги</span>
-        <span>Промо-страницы</span>
+        <span class="rv">Кофейни: меню и цены</span>
+        <span class="rv">Услуги и личный бренд</span>
+        <span class="rv">Каталоги</span>
+        <span class="rv">Промо-страницы</span>
       </div>
       <p class="cap">Экраны в 3D — примеры стиля, а не реальные заказы.</p>
     </div>
   </section>
 
   <section id="include">
-    <h2>Что входит <em>в сайт</em></h2>
-    <p style="max-width:32em">Базовые вещи, которые я делаю в каждом заказе.</p>
+    <h2 class="rv">Что входит <em>в сайт</em></h2>
+    <p class="sub rv">Базовые вещи, которые я делаю в каждом заказе.</p>
     <div class="feats">
-      <article class="feat tilt"><h3>Адаптация под телефон</h3><p>Сайт удобно читать и на узком экране смартфона, и на большом мониторе.</p></article>
-      <article class="feat tilt"><h3>Анимации</h3><p>Плавные эффекты при прокрутке и наведении, без лишней нагрузки.</p></article>
-      <article class="feat tilt"><h3>3D-сцена</h3><p>В тарифе «3D-сайт» добавляю объёмную сцену под вашу идею.</p></article>
-      <article class="feat tilt"><h3>Мета-теги</h3><p>Заголовок и описание, которые видны в результатах поиска.</p></article>
-      <article class="feat tilt"><h3>Google Search Console</h3><p>Подтверждаю сайт и отправляю страницы на индексацию.</p></article>
-      <article class="feat tilt"><h3>Публикация</h3><p>Помогаю выложить сайт, чтобы он открывался по ссылке.</p></article>
+      <article class="feat tilt rv"><h3>Адаптация под телефон</h3><p>Сайт удобно читать и на узком экране смартфона, и на большом мониторе.</p></article>
+      <article class="feat tilt rv"><h3>Анимации</h3><p>Плавные эффекты при прокрутке и наведении, без лишней нагрузки.</p></article>
+      <article class="feat tilt rv"><h3>3D-сцена</h3><p>В тарифе «3D-сайт» добавляю объёмную сцену под вашу идею.</p></article>
+      <article class="feat tilt rv"><h3>Мета-теги</h3><p>Заголовок и описание, которые видны в результатах поиска.</p></article>
+      <article class="feat tilt rv"><h3>Google Search Console</h3><p>Подтверждаю сайт и отправляю страницы на индексацию.</p></article>
+      <article class="feat tilt rv"><h3>Публикация</h3><p>Помогаю выложить сайт, чтобы он открывался по ссылке.</p></article>
     </div>
   </section>
 
   <section id="process">
-    <h2>Как я <em>работаю</em></h2>
-    <p style="max-width:32em">Четыре шага от сообщения до готового сайта.</p>
+    <h2 class="rv">Как я <em>работаю</em></h2>
+    <p class="sub rv">Четыре шага от сообщения до готового сайта.</p>
+    <div class="line" aria-hidden="true"><i id="lineFill"></i></div>
     <div class="steps">
-      <article class="step tilt"><b>1</b><h3>Вы пишете в Telegram</h3><p>Коротко описываете, какой сайт нужен и для чего.</p></article>
-      <article class="step tilt"><b>2</b><h3>Я называю цену</h3><p>Подбираю тариф и говорю сумму до начала работы.</p></article>
-      <article class="step tilt"><b>3</b><h3>Делаю сайт</h3><p>Собираю страницы, 3D и анимации, проверяю на телефоне.</p></article>
-      <article class="step tilt"><b>4</b><h3>Публикуем</h3><p>Выкладываем сайт и подключаем Google Search Console.</p></article>
+      <article class="step tilt rv"><b>1</b><h3>Вы пишете в Telegram</h3><p>Коротко описываете, какой сайт нужен и для чего.</p></article>
+      <article class="step tilt rv"><b>2</b><h3>Я называю цену</h3><p>Подбираю тариф и говорю сумму до начала работы.</p></article>
+      <article class="step tilt rv"><b>3</b><h3>Делаю сайт</h3><p>Собираю страницы, 3D и анимации, проверяю на телефоне.</p></article>
+      <article class="step tilt rv"><b>4</b><h3>Публикуем</h3><p>Выкладываем сайт и подключаем Google Search Console.</p></article>
     </div>
   </section>
 
   <section id="price">
-    <div class="ghost" aria-hidden="true">ЦЕНЫ</div>
-    <h2>Цена <em>зависит</em><br/>от сайта</h2>
-    <p class="sub">Выберите тип сайта. Чем сложнее задача, тем выше цена.</p>
+    <div class="ghost" id="ghost" aria-hidden="true">ЦЕНЫ</div>
+    <h2 class="rv">Цена <em>зависит</em><br/>от сайта</h2>
+    <p class="sub rv">Нажмите на то, что нужно на вашем сайте, и я покажу подходящий тариф.</p>
+
+    <div class="picker">
+      <p class="q rv">Что должно быть на сайте?</p>
+      <div class="opts" role="group" aria-label="Подбор тарифа">
+        <button class="opt rv" type="button" aria-pressed="false"><b>Только контакты</b><span>Кто я, чем занимаюсь, ссылка на Telegram</span></button>
+        <button class="opt rv" type="button" aria-pressed="false"><b>Меню, услуги или каталог</b><span>Несколько блоков с ценами и описаниями</span></button>
+        <button class="opt rv" type="button" aria-pressed="false"><b>3D и анимации</b><span>Объёмная сцена и эффекты при прокрутке</span></button>
+      </div>
+      <div class="result">
+        <div><small>Вам подойдёт</small><div class="rn" id="rName">Выберите вариант выше</div></div>
+        <div class="rp"><b id="rPrice">—</b><span id="rCur"></span></div>
+        <a class="btn solid mag" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Заказать в Telegram</a>
+      </div>
+    </div>
+
     <div class="plans">
-      <article class="plan tilt">
+      <article class="plan tilt rv">
         <small>Простая страница</small>
         <h3>Старт</h3>
-        <div class="sum">100<span>грн</span></div>
+        <div class="sum"><b data-n="100">100</b><span>грн</span></div>
         <p>Одна страница с контактами и ссылкой на Telegram.</p>
         <ul>
           <li>Адаптация под телефон</li>
@@ -766,10 +786,10 @@ footer {
         </ul>
         <a class="btn line" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Заказать</a>
       </article>
-      <article class="plan hl tilt">
+      <article class="plan hl tilt rv">
         <small>Меню, услуги, каталог</small>
         <h3>Сайт</h3>
-        <div class="sum">200<span>грн</span></div>
+        <div class="sum"><b data-n="200">200</b><span>грн</span></div>
         <p>Несколько блоков: меню с ценами, список услуг или каталог.</p>
         <ul>
           <li>Всё из тарифа «Старт»</li>
@@ -778,10 +798,10 @@ footer {
         </ul>
         <a class="btn solid" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Заказать</a>
       </article>
-      <article class="plan tilt">
+      <article class="plan tilt rv">
         <small>3D и анимации</small>
         <h3>3D-сайт</h3>
-        <div class="sum">300<span>грн</span></div>
+        <div class="sum"><b data-n="300">300</b><span>грн</span></div>
         <p>Сайт с 3D-сценой и анимациями при прокрутке, под вашу идею.</p>
         <ul>
           <li>Всё из тарифа «Сайт»</li>
@@ -795,8 +815,8 @@ footer {
   </section>
 
   <section id="faq">
-    <h2>Вопросы и <em>ответы</em></h2>
-    <div class="faq">
+    <h2 class="rv">Вопросы и <em>ответы</em></h2>
+    <div class="faq rv">
       <details>
         <summary>Сколько стоит сайт?</summary>
         <p>Простая страница стоит 100 грн, сайт с меню, услугами или каталогом 200 грн, 3D-сайт с анимациями 300 грн. Для нестандартной задачи назову точную цену до начала работы.</p>
@@ -821,11 +841,11 @@ footer {
   </section>
 
   <section id="contact">
-    <h2>Связь</h2>
-    <p style="max-width:28em;margin-bottom:30px">Опишите, какой сайт нужен, и я отвечу с ценой и сроком.</p>
+    <h2 class="rv">Связь</h2>
+    <p class="rv" style="max-width:28em;margin-bottom:30px">Опишите, какой сайт нужен, и я отвечу с ценой и сроком.</p>
     <div class="links">
-      <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Telegram <span>@lvzhweb</span></a>
-      <a href="tel:+16068981028">Телефон <span>+1 606 898 1028</span></a>
+      <a class="rv" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Telegram <span>@lvzhweb</span></a>
+      <a class="rv" href="tel:+16068981028">Телефон <span>+1 606 898 1028</span></a>
     </div>
   </section>
 
@@ -849,40 +869,147 @@ footer {
   var glow = document.getElementById('glow');
   var totop = document.getElementById('totop');
   var loader = document.getElementById('loader');
+  var lineFill = document.getElementById('lineFill');
+  var ghost = document.getElementById('ghost');
+  var processEl = document.getElementById('process');
+  var priceEl = document.getElementById('price');
   var mx = 0, my = 0;
 
-  /* экран загрузки */
+  /* ===== экран загрузки ===== */
   addEventListener('load', function () {
     setTimeout(function () { loader.classList.add('done'); }, 600);
   });
 
-  /* объёмный заголовок: слои тени */
-  var sh = [];
-  for (var i = 1; i <= 16; i++) {
-    var c = Math.round(238 - i * 11);
-    sh.push(i + 'px ' + i + 'px 0 rgb(' + c + ',' + c + ',' + c + ')');
+  /* ===== заголовок: буквы + объём ===== */
+  var word = 'lvzhweb';
+  big.setAttribute('aria-label', word);
+  big.textContent = '';
+  word.split('').forEach(function (ch, i) {
+    var s = document.createElement('span');
+    s.className = 'ch';
+    s.textContent = ch;
+    s.setAttribute('aria-hidden', 'true');
+    s.style.animationDelay = (.55 + i * .07) + 's';
+    big.appendChild(s);
+  });
+
+  /* объём: слои от лаймового к чёрному, чтобы белая лицевая часть читалась чётко */
+  var depth = innerWidth < 700 ? 9 : 18, sh = [], d;
+  for (d = 1; d <= depth; d++) {
+    var k = d / depth;
+    var r = Math.round(170 - 150 * k), g = Math.round(228 - 195 * k), b = Math.round(26 - 22 * k);
+    sh.push(d + 'px ' + d + 'px 0 rgb(' + r + ',' + g + ',' + b + ')');
   }
-  sh.push('26px 34px 70px rgba(200,255,26,.3)');
+  sh.push('0 ' + (depth + 14) + 'px ' + (depth * 3) + 'px rgba(200,255,26,.35)');
   big.style.textShadow = sh.join(',');
 
-  /* прокрутка */
+  /* ===== счётчик чисел ===== */
+  function countTo(el, to, dur, from) {
+    from = from || 0;
+    if (reduce) { el.textContent = to; return; }
+    var s = performance.now();
+    (function step(t) {
+      var p = Math.min(1, (t - s) / dur);
+      p = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * p);
+      if (p < 1) requestAnimationFrame(step);
+    })(s);
+  }
+
+  /* ===== появление при прокрутке ===== */
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  rv.forEach(function (el) {
+    var idx = [].indexOf.call(el.parentNode.children, el);
+    el.style.setProperty('--d', (Math.min(idx, 6) * .09) + 's');
+  });
+  if (!('IntersectionObserver' in window) || reduce) {
+    rv.forEach(function (el) { el.classList.remove('rv'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .12 });
+    rv.forEach(function (el) { io.observe(el); });
+    document.addEventListener('animationend', function (ev) {
+      var t = ev.target;
+      if (t.classList && t.classList.contains('rv') && ev.animationName === 'pop') t.classList.remove('rv', 'in');
+    });
+  }
+
+  /* счётчики цен */
+  var counters = [].slice.call(document.querySelectorAll('.sum b[data-n]'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { countTo(e.target, +e.target.getAttribute('data-n'), 1100); cio.unobserve(e.target); }
+      });
+    }, { threshold: .6 });
+    counters.forEach(function (c) { c.textContent = '0'; cio.observe(c); });
+  }
+
+  /* ===== подбор тарифа ===== */
+  var opts = [].slice.call(document.querySelectorAll('.opt'));
+  var planEls = [].slice.call(document.querySelectorAll('.plan'));
+  var rName = document.getElementById('rName');
+  var rPrice = document.getElementById('rPrice');
+  var rCur = document.getElementById('rCur');
+  var data = [
+    { n: 'Старт: простая страница', p: 100 },
+    { n: 'Сайт: меню, услуги, каталог', p: 200 },
+    { n: '3D-сайт: сцена и анимации', p: 300 }
+  ];
+  var shown = 0;
+  function pick(i) {
+    opts.forEach(function (o, j) {
+      o.classList.toggle('on', i === j);
+      o.setAttribute('aria-pressed', i === j ? 'true' : 'false');
+    });
+    planEls.forEach(function (p, j) { p.classList.toggle('pick-on', i === j); });
+    rName.textContent = data[i].n;
+    rCur.textContent = 'грн';
+    countTo(rPrice, data[i].p, 600, shown);
+    shown = data[i].p;
+  }
+  opts.forEach(function (o, i) { o.addEventListener('click', function () { pick(i); }); });
+
+  /* ===== подсветка пункта меню ===== */
+  var order = [['about', 'about'], ['work', 'work'], ['include', 'work'], ['process', 'work'], ['price', 'price'], ['faq', 'faq'], ['contact', 'contact']];
+  var navLinks = [].slice.call(document.querySelectorAll('#nav a'));
+  function setActive() {
+    var y = scrollY + innerHeight * .35, cur = '';
+    order.forEach(function (o) {
+      var el = document.getElementById(o[0]);
+      if (el && el.offsetTop <= y) cur = o[1];
+    });
+    navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+  }
+
+  /* ===== прокрутка ===== */
   function onScroll() {
     var m = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     bar.style.width = (Math.min(1, scrollY / m) * 100).toFixed(1) + '%';
     totop.classList.toggle('show', scrollY > 700);
+
+    var pr = processEl.getBoundingClientRect();
+    var lp = (innerHeight * .75 - pr.top) / Math.max(1, pr.height * .7);
+    lineFill.style.width = (Math.min(1, Math.max(0, lp)) * 100).toFixed(1) + '%';
+
+    var gr = priceEl.getBoundingClientRect();
+    ghost.style.transform = 'translate(-50%,' + (gr.top * -.12).toFixed(1) + 'px)';
+    setActive();
   }
   addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
   totop.addEventListener('click', function () {
     scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 
-  /* мышь: наклон заголовка и свечение */
+  /* ===== мышь ===== */
   addEventListener('pointermove', function (e) {
     mx = e.clientX / innerWidth - .5;
     my = e.clientY / innerHeight - .5;
     if (!reduce) {
-      big.style.transform = 'perspective(1000px) rotateY(' + (mx * 18).toFixed(1) + 'deg) rotateX(' + (-my * 14).toFixed(1) + 'deg)';
+      big.style.transform = 'perspective(1000px) rotateY(' + (mx * 16).toFixed(1) + 'deg) rotateX(' + (-my * 12).toFixed(1) + 'deg)';
     }
     if (fine) {
       glow.style.opacity = 1;
@@ -902,6 +1029,21 @@ footer {
     el.addEventListener('pointerleave', function () { el.style.transform = ''; });
   });
 
+  /* магнитные кнопки */
+  if (fine && !reduce) {
+    document.querySelectorAll('.mag').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        var dx = (e.clientX - r.left - r.width / 2) * .22;
+        var dy = (e.clientY - r.top - r.height / 2) * .3;
+        b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
+  onScroll();
+
   /* ===== 3D-сцена ===== */
   if (!window.THREE) return;
   var renderer;
@@ -915,33 +1057,44 @@ footer {
   var cam = new THREE.PerspectiveCamera(50, 1, .1, 200);
   var LIME = 0xc8ff1a;
 
-  /* сердце из частиц */
-  var HN = 1200;
-  var hp = new Float32Array(HN * 3);
+  /* сердце из частиц, которое при прокрутке превращается в шар */
+  var HN = 1400;
+  var heartP = new Float32Array(HN * 3);
+  var sphP = new Float32Array(HN * 3);
+  var curP = new Float32Array(HN * 3);
   for (var a = 0; a < HN; a++) {
     var t = Math.random() * 6.2832;
     var hx = 16 * Math.pow(Math.sin(t), 3);
     var hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-    hp[a * 3] = hx * .21 + (Math.random() - .5) * .7;
-    hp[a * 3 + 1] = hy * .21 + (Math.random() - .5) * .7;
-    hp[a * 3 + 2] = (Math.random() - .5) * 1.4;
+    heartP[a * 3] = hx * .2 + (Math.random() - .5) * .6;
+    heartP[a * 3 + 1] = hy * .2 + (Math.random() - .5) * .6;
+    heartP[a * 3 + 2] = (Math.random() - .5) * 1.4;
+    var yy = 1 - (a / (HN - 1)) * 2;
+    var rr = Math.sqrt(1 - yy * yy);
+    var th = a * 2.399963;
+    sphP[a * 3] = Math.cos(th) * rr * 3 + (Math.random() - .5) * .2;
+    sphP[a * 3 + 1] = yy * 3 + (Math.random() - .5) * .2;
+    sphP[a * 3 + 2] = Math.sin(th) * rr * 3 + (Math.random() - .5) * .2;
   }
+  curP.set(heartP);
   var hg = new THREE.BufferGeometry();
-  hg.setAttribute('position', new THREE.BufferAttribute(hp, 3));
+  var hAttr = new THREE.BufferAttribute(curP, 3);
+  hg.setAttribute('position', hAttr);
   var hmat = new THREE.PointsMaterial({
     color: LIME, size: .09, transparent: true, opacity: 1,
     blending: THREE.AdditiveBlending, depthWrite: false
   });
   var heart = new THREE.Points(hg, hmat);
-  heart.position.set(0, .4, -2);
-  scene.add(heart);
 
-  /* светящееся кольцо вокруг сердца */
-  var ringMat = new THREE.MeshBasicMaterial({ color: LIME, wireframe: true, transparent: true, opacity: .18 });
-  var ring = new THREE.Mesh(new THREE.TorusGeometry(5.6, .06, 8, 90), ringMat);
-  ring.position.set(0, .4, -2);
-  ring.rotation.x = 1.15;
-  scene.add(ring);
+  var ringMat = new THREE.MeshBasicMaterial({ color: LIME, wireframe: true, transparent: true, opacity: .16 });
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(4.8, .05, 8, 90), ringMat);
+  ring.rotation.x = 1.2;
+
+  var hero3 = new THREE.Group();
+  hero3.add(heart);
+  hero3.add(ring);
+  hero3.position.set(0, 1.4, -2);
+  scene.add(hero3);
 
   /* искры по всей глубине */
   function sparks(n, col, size, op) {
@@ -951,9 +1104,9 @@ footer {
       p[k * 3 + 1] = (Math.random() - .5) * 28;
       p[k * 3 + 2] = 16 - Math.random() * 80;
     }
-    var g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-    var pt = new THREE.Points(g, new THREE.PointsMaterial({
+    var gg = new THREE.BufferGeometry();
+    gg.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    var pt = new THREE.Points(gg, new THREE.PointsMaterial({
       color: col, size: size, transparent: true, opacity: op,
       blending: THREE.AdditiveBlending, depthWrite: false
     }));
@@ -1002,42 +1155,56 @@ footer {
 
   var panels = [];
   for (var n = 0; n < 6; n++) {
-    var m = new THREE.Mesh(
-      new THREE.PlaneGeometry(4.4, 2.75),
-      new THREE.MeshBasicMaterial({ map: screen(n), side: THREE.DoubleSide, transparent: true, opacity: .12 })
-    );
-    m.userData = { i: n, z: -8 - n * 6, by: (n % 3 - 1) * 1.15 };
-    scene.add(m);
-    panels.push(m);
+    var geo = new THREE.PlaneGeometry(4.4, 2.75);
+    var pm = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: screen(n), side: THREE.DoubleSide, transparent: true, opacity: 0 }));
+    var edge = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: LIME, transparent: true, opacity: 0 }));
+    pm.add(edge);
+    pm.userData = { i: n, z: -8 - n * 6, by: (n % 3 - 1) * 1.15, edge: edge };
+    pm.visible = false;
+    scene.add(pm);
+    panels.push(pm);
+  }
+
+  /* парящие каркасные фигуры между экранами */
+  var wireGeos = [new THREE.IcosahedronGeometry(1, 0), new THREE.OctahedronGeometry(1, 0), new THREE.TorusGeometry(.8, .25, 8, 18)];
+  var wires = [];
+  for (var w = 0; w < 10; w++) {
+    var wm = new THREE.Mesh(wireGeos[w % 3], new THREE.MeshBasicMaterial({ color: LIME, wireframe: true, transparent: true, opacity: 0 }));
+    var sd = w % 2 ? 1 : -1;
+    wm.position.set(sd * (2.2 + Math.random() * 5), (Math.random() - .5) * 5, -6 - w * 3.8);
+    wm.scale.setScalar(.4 + Math.random() * .7);
+    wm.userData = { sx: (Math.random() - .5) * .03, sy: (Math.random() - .5) * .03 };
+    wm.visible = false;
+    scene.add(wm);
+    wires.push(wm);
   }
 
   var narrow = false, z0 = 14, z1 = 8;
   function resize() {
-    var w = innerWidth, h = innerHeight;
-    narrow = w < 820;
-    renderer.setSize(w, h, false);
-    cam.aspect = w / h;
+    var wd = innerWidth, ht = innerHeight;
+    narrow = wd < 820;
+    renderer.setSize(wd, ht, false);
+    cam.aspect = wd / ht;
     cam.updateProjectionMatrix();
     z0 = narrow ? 19 : 14;
     z1 = narrow ? 12 : 8;
     panels.forEach(function (p) {
-      var d = p.userData, side = d.i % 2 ? 1 : -1;
-      p.position.set(side * (narrow ? 1.7 : 4.8 + (d.i % 3) * .35), d.by, d.z);
+      var dd = p.userData, side = dd.i % 2 ? 1 : -1;
+      p.position.set(side * (narrow ? 1.7 : 4.8 + (dd.i % 3) * .35), dd.by, dd.z);
       p.scale.setScalar(narrow ? .7 : 1);
-      d.rot = -side * .38;
+      dd.rot = -side * .38;
     });
   }
   addEventListener('resize', resize);
   resize();
   cam.position.set(0, 0, z0);
 
-  var tt = 0;
-  var pOp = .12;
+  var tt = 0, pOp = 0, lastE = -1;
   function frame() {
     requestAnimationFrame(frame);
     if (!reduce) tt += .01;
 
-    /* камера: сначала чуть приближается, в разделе «Проекты» пролетает сквозь экраны */
+    /* прогресс раздела «Проекты»: камера пролетает сквозь экраны */
     var top = work.offsetTop, h = work.offsetHeight;
     var pre = Math.min(1, scrollY / Math.max(1, top));
     var g = Math.min(1, Math.max(0, (scrollY - (top - innerHeight * .5)) / Math.max(1, h - innerHeight * .5)));
@@ -1047,26 +1214,41 @@ footer {
     cam.position.y += (-my * 1 - cam.position.y) * .05;
     cam.lookAt(cam.position.x * .3, cam.position.y * .3, cam.position.z - 10);
 
-    /* экраны почти невидимы, пока не дошли до «Проектов», потом проявляются */
-    var po = g > 0 ? 1 : .12;
-    pOp += (po - pOp) * .08;
-
-    /* сердце и кольцо */
-    var fade = Math.max(0, 1 - scrollY / (innerHeight * 1.1));
-    heart.rotation.y = Math.sin(tt * 3) * .7 + mx * .5;
-    heart.rotation.x = my * .3;
-    heart.scale.setScalar((narrow ? .75 : 1) * (1 + Math.sin(tt * 9) * .025));
-    hmat.opacity = fade;
+    /* сердце превращается в шар и уплывает вправо */
+    var m = Math.min(1, scrollY / (innerHeight * .85));
+    var e = m * m * (3 - 2 * m);
+    if (Math.abs(e - lastE) > .0005) {
+      for (var q = 0; q < HN * 3; q++) curP[q] = heartP[q] + (sphP[q] - heartP[q]) * e;
+      hAttr.needsUpdate = true;
+      lastE = e;
+    }
+    var tx = narrow ? 0 : e * 5.2;
+    hero3.position.x += (tx - hero3.position.x) * .08;
+    hero3.position.y = 1.4 - e * 1.2;
+    hero3.scale.setScalar((narrow ? .7 : .9) * (1 - .15 * e) * (1 + Math.sin(tt * 9) * .02 * (1 - e)));
+    heart.rotation.y = (1 - e) * (Math.sin(tt * 3) * .7 + mx * .5) + e * tt * 2;
+    heart.rotation.x = my * .3 * (1 - e);
     ring.rotation.z = tt * 1.2;
-    ringMat.opacity = .18 * fade;
+    var vis = Math.max(0, 1 - g * 4);
+    hmat.opacity = (1 - .66 * e) * vis;
+    ringMat.opacity = .16 * (1 - e) * vis;
 
-    /* экраны парят и поворачиваются к мыши */
+    /* экраны и фигуры проявляются только в «Проектах» */
+    pOp += ((g > 0 ? 1 : 0) - pOp) * .08;
     panels.forEach(function (p) {
-      var d = p.userData;
+      var dd = p.userData;
+      p.visible = pOp > .02;
       p.material.opacity = pOp;
-      p.position.y = d.by + Math.sin(tt * 3 + d.i) * .14;
-      p.rotation.y += (d.rot + mx * .25 - p.rotation.y) * .06;
-      p.rotation.x = Math.sin(tt * 2 + d.i) * .04;
+      dd.edge.material.opacity = pOp * .9;
+      p.position.y = dd.by + Math.sin(tt * 3 + dd.i) * .14;
+      p.rotation.y += (dd.rot + mx * .25 - p.rotation.y) * .06;
+      p.rotation.x = Math.sin(tt * 2 + dd.i) * .04;
+    });
+    wires.forEach(function (wm) {
+      wm.visible = pOp > .02;
+      wm.material.opacity = pOp * .55;
+      wm.rotation.x += wm.userData.sx + .004;
+      wm.rotation.y += wm.userData.sy + .006;
     });
 
     s1.rotation.y = tt * .05;
