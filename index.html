@@ -4,657 +4,557 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="ggynbtSsoNecYUxSoXFn6CmPBye012Djfx4bUUMWkZQ" />
-  <meta name="description" content="lvzhweb — мультяшная веб-студия: сайты, меню кофеен, нарезки видео, игры и поиск от 150 грн." />
-  <title>lvzhweb — Studio &amp; Search</title>
+  <meta name="description" content="lvzhweb — сайты с живой анимацией при прокрутке, биография, прайс от 150 грн и переход в Telegram @lvzhweb." />
+  <title>lvzhweb — Сайты и анимация при скролле от 150 грн</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #120d26;
-      --paper: #fffdf5;
-      --ink: #161229;
-      --pink: #ff2e93;
-      --cyan: #00e5ff;
+      --bg: #0c0a16;
+      --surface: #171329;
+      --surface-2: #211b3b;
+      --text: #f8f7ff;
+      --muted: #b4aed4;
+      --accent: #ff7a00;
+      --accent-2: #ff3cac;
+      --cyan: #00f5d4;
       --yellow: #ffd60a;
-      --lime: #70e000;
-      --purple: #8338ec;
-      --shadow: 6px 6px 0px #06040f;
-      --shadow-lg: 10px 10px 0px #06040f;
+      --border: rgba(255, 255, 255, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(#342768 1.5px, transparent 1.5px),
-        radial-gradient(#342768 1.5px, var(--bg) 1.5px);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
-      color: var(--ink);
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       overflow-x: hidden;
-      padding-bottom: 64px;
+      background-image:
+        radial-gradient(circle at 20% 12%, rgba(255, 122, 0, 0.16), transparent 36%),
+        radial-gradient(circle at 82% 24%, rgba(255, 60, 172, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(0, 245, 212, 0.1), transparent 45%);
     }
 
-    /* Плавающие мультяшные фигуры */
-    .doodle {
+    /* Полоса прогресса скролла сверху */
+    .scroll-bar {
       position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      user-select: none;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--cyan));
+      z-index: 100;
     }
 
-    .doodle-star {
-      top: 16%;
-      right: 5%;
-      font-size: 3.4rem;
-      color: var(--yellow);
-      text-shadow: 4px 4px 0 #06040f;
-      animation: spinBob 5s ease-in-out infinite;
-    }
-
-    .doodle-bolt {
-      bottom: 14%;
-      left: 4%;
-      font-size: 3.8rem;
-      color: var(--cyan);
-      text-shadow: 4px 4px 0 #06040f;
-      animation: tiltJump 3.6s ease-in-out infinite;
-    }
-
-    .doodle-heart {
-      top: 52%;
-      right: 3%;
-      font-size: 2.6rem;
-      color: var(--pink);
-      text-shadow: 3px 3px 0 #06040f;
-      animation: pulsePop 2.5s ease-in-out infinite;
-    }
-
-    @keyframes spinBob {
-      0%, 100% { transform: rotate(-10deg) translateY(0); }
-      50% { transform: rotate(16deg) translateY(-14px); }
-    }
-
-    @keyframes tiltJump {
-      0%, 100% { transform: translateY(0) rotate(-6deg); }
-      50% { transform: translateY(-16px) rotate(8deg); }
-    }
-
-    @keyframes pulsePop {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.22) rotate(8deg); }
-    }
-
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
       padding: 0 20px;
-      position: relative;
-      z-index: 1;
     }
 
-    /* Верхняя стикер-панель */
-    .top-sticker {
-      margin-top: 18px;
-      background: var(--paper);
-      border: 3px solid #06040f;
-      border-radius: 24px;
-      padding: 14px 20px;
-      box-shadow: var(--shadow);
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      animation: dropIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      gap: 12px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(18, 15, 34, 0.84);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
-    @keyframes dropIn {
-      0% { opacity: 0; transform: translateY(-18px) scale(0.96); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .brand-logo {
+    .brand {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--text);
       text-decoration: none;
-      display: inline-flex;
+    }
+
+    .nav-right {
+      display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .brand-tag {
-      background: var(--yellow);
-      border: 2.5px solid #06040f;
-      border-radius: 999px;
-      padding: 3px 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      transform: rotate(-3deg);
-    }
-
-    .contact-pills {
-      display: flex;
-      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .sticker-link {
+    .btn-tg {
       text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       padding: 9px 16px;
       border-radius: 999px;
-      border: 2.5px solid #06040f;
-      box-shadow: 3px 3px 0 #06040f;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+      box-shadow: 0 6px 22px rgba(255, 122, 0, 0.35);
+      transition: transform 0.2s ease;
     }
 
-    .sticker-link:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 #06040f;
-    }
+    .btn-tg:hover { transform: translateY(-2px) scale(1.03); }
 
-    .tg-btn { background: var(--pink); color: #fff; }
-    .ph-btn { background: var(--cyan); color: #06040f; }
-
-    /* Главный банер */
-    .hero-banner {
-      margin-top: 24px;
-      background: linear-gradient(120deg, #ff2e93 0%, #8338ec 52%, #00e5ff 100%);
-      border: 3px solid #06040f;
-      border-radius: 30px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow-lg);
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-banner h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.06;
-      text-shadow: 3px 3px 0 #06040f;
-      max-width: 760px;
-      margin-bottom: 12px;
-    }
-
-    .hero-banner p {
-      font-size: 1.04rem;
-      font-weight: 600;
-      max-width: 640px;
-      background: rgba(6, 4, 15, 0.65);
-      padding: 12px 16px;
-      border-radius: 16px;
-      border: 2px solid #06040f;
-      margin-bottom: 20px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-yellow {
-      background: var(--yellow);
-      color: #06040f;
-      border: 2.5px solid #06040f;
-      box-shadow: 4px 4px 0 #06040f;
-      padding: 11px 20px;
-      border-radius: 16px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
+    .btn-ph {
       text-decoration: none;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .btn-yellow:hover { transform: translate(-2px, -2px) rotate(-1deg); }
-
-    .btn-lime {
-      background: var(--lime);
-      color: #06040f;
-      border: 2.5px solid #06040f;
-      box-shadow: 4px 4px 0 #06040f;
-      padding: 11px 20px;
-      border-radius: 16px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .btn-lime:hover { transform: translate(-2px, -2px) rotate(1deg); }
-
-    /* Вкладки-стикеры */
-    .sticker-tabs {
-      margin-top: 26px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .s-tab {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1rem;
-      padding: 10px 18px;
-      border-radius: 16px;
-      border: 2.5px solid #06040f;
-      background: var(--paper);
-      color: var(--ink);
-      box-shadow: 4px 4px 0 #06040f;
-      cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
-    }
-
-    .s-tab:hover {
-      transform: translateY(-4px) rotate(-1.5deg);
-      background: var(--yellow);
-    }
-
-    .s-tab.active {
-      background: var(--cyan);
-      transform: translateY(-3px) scale(1.04);
-    }
-
-    /* Экран выбранной вкладки */
-    .stage {
-      margin-top: 22px;
-    }
-
-    .scene {
-      display: none;
-      animation: popScene 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .scene.active { display: block; }
-
-    @keyframes popScene {
-      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .scene-title-box {
-      background: var(--paper);
-      border: 3px solid #06040f;
-      border-radius: 22px;
-      padding: 18px 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .scene-title-box h2 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
-      color: var(--ink);
-    }
-
-    .scene-title-box p {
-      color: #3a3457;
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-    }
-
-    .toon-card {
-      background: var(--paper);
-      border: 3px solid #06040f;
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
-    }
-
-    .toon-card:hover {
-      transform: translate(-3px, -6px) rotate(-0.7deg);
-      box-shadow: 9px 12px 0 #06040f;
-    }
-
-    .badge-chip {
-      display: inline-block;
-      padding: 4px 12px;
+      background: var(--surface-2);
+      color: var(--cyan);
+      border: 1.5px solid rgba(0, 245, 212, 0.4);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: 2px solid #06040f;
-      font-size: 0.76rem;
+    }
+
+    /* Главный экран */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 20px 36px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 214, 10, 0.14);
+      border: 1.5px solid rgba(255, 214, 10, 0.4);
+      color: var(--yellow);
       font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+      line-height: 1.07;
+      margin-bottom: 14px;
+    }
+
+    .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    /* Секция с прилипшим 3D-макетом при скролле */
+    .scroll-stage {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 20px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .sticky-box {
+      position: sticky;
+      top: 92px;
+      background: linear-gradient(160deg, #241d42, #120f24);
+      border: 2px solid rgba(255, 122, 0, 0.45);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+      perspective: 900px;
+    }
+
+    .device-3d {
+      background: #0b0915;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 22px;
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .layer-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 12px 0 18px;
+    }
+
+    .layer-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--cyan));
+      transition: width 0.12s linear;
+    }
+
+    .active-stage-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.15);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.78rem;
       margin-bottom: 10px;
     }
 
-    .c-pink { background: var(--pink); color: #fff; }
-    .c-cyan { background: var(--cyan); color: #06040f; }
-    .c-yellow { background: var(--yellow); color: #06040f; }
-    .c-lime { background: var(--lime); color: #06040f; }
-
-    .toon-card h3 {
+    .device-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.65rem;
       margin-bottom: 8px;
-      color: var(--ink);
     }
 
-    .toon-card p {
-      font-size: 0.94rem;
-      color: #2e2947;
-      font-weight: 500;
+    .device-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
     }
 
-    .toon-list {
-      list-style: none;
-      margin-top: 10px;
-      display: grid;
-      gap: 6px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .toon-list li::before {
-      content: "▶ ";
-      color: var(--pink);
-    }
-
-    .card-price {
-      align-self: flex-start;
-      background: var(--yellow);
-      color: #06040f;
-      border: 2.5px solid #06040f;
-      border-radius: 14px;
+    .device-price {
+      display: inline-block;
       padding: 6px 14px;
+      border-radius: 14px;
+      background: rgba(255, 214, 10, 0.16);
+      border: 1.5px solid rgba(255, 214, 10, 0.5);
+      color: var(--yellow);
       font-family: 'Fredoka', sans-serif;
       font-size: 1.15rem;
-      box-shadow: 3px 3px 0 #06040f;
     }
 
-    .copy-mini {
-      background: var(--cyan);
-      color: #06040f;
-      border: 2px solid #06040f;
-      border-radius: 10px;
-      padding: 5px 11px;
+    /* Шаги прокрутки справа */
+    .steps-col {
+      display: grid;
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .step-card.is-focus {
+      transform: translateX(6px) scale(1.01);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 122, 0, 0.22);
+    }
+
+    .step-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .step-card h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .step-list li::before {
+      content: "✦ ";
+      color: var(--cyan);
+    }
+
+    .price-inline {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--yellow);
+    }
+
+    /* Переходник в Telegram внизу */
+    .tg-bridge {
+      max-width: 1080px;
+      margin: 0 auto 64px;
+      padding: 0 20px;
+    }
+
+    .bridge-box {
+      background: linear-gradient(135deg, rgba(255, 122, 0, 0.18), rgba(255, 60, 172, 0.18), rgba(0, 245, 212, 0.14));
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      padding: 30px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .bridge-box h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      margin-bottom: 6px;
+    }
+
+    .bridge-box p {
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .bridge-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-bridge-main {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
       font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-      box-shadow: 2px 2px 0 #06040f;
+      padding: 13px 22px;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(255, 60, 172, 0.35);
+      transition: transform 0.2s ease;
     }
 
-    .copy-mini:hover { transform: scale(1.05); }
+    .btn-bridge-main:hover { transform: translateY(-3px) scale(1.03); }
+
+    .btn-bridge-sec {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--yellow);
+      border: 2px solid rgba(255, 214, 10, 0.45);
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .scroll-stage {
+        grid-template-columns: 1fr;
+      }
+      .sticky-box {
+        position: relative;
+        top: 0;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="doodle doodle-star">★</div>
-  <div class="doodle doodle-bolt">⚡</div>
-  <div class="doodle doodle-heart">♥</div>
+  <div class="scroll-bar" id="scrollBar"></div>
 
-  <div class="container">
-    <!-- ВЕРХНИЙ СТИКЕР -->
-    <header class="top-sticker">
-      <a href="#top" class="brand-logo" onclick="showScene('about')">
-        lvzhweb <span class="brand-tag">от 150 грн</span>
-      </a>
-      <div class="contact-pills">
-        <a href="tel:+16068981028" class="sticker-link ph-btn">+1 606 898 1028</a>
-        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="sticker-link tg-btn">Telegram @lvzhweb</a>
+  <header>
+    <div class="nav">
+      <a href="#top" class="brand">lvzhweb</a>
+      <div class="nav-right">
+        <a href="tel:+16068981028" class="btn-ph">+1 606 898 1028</a>
+        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-tg">Перейти в @lvzhweb</a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- ЯРКИЙ МУЛЬТЯШНЫЙ БАНЕР -->
-    <section id="top" class="hero-banner">
-      <h1>Сайты, нарезки и поиск в стиле <span style="color:#ffd60a;">lvzhweb</span></h1>
-      <p>
-        Делаю живые сайты под кофейни, услуги, каталоги и промо, собираю экраны для нарезок видео и игровых идей, помогаю выводить страницы в поиск — от 150 грн.
-      </p>
-      <div class="hero-actions">
-        <button class="btn-yellow" onclick="showScene('websites')">Какие сайты делаю + цены</button>
-        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-lime">Написать @lvzhweb</a>
+  <section id="top" class="hero">
+    <div class="hero-tag">⚡ Крути вниз — макет оживает в реальном времени</div>
+    <h1>Сайты с <span class="grad">живым движением</span> при прокрутке</h1>
+    <p>
+      Листай вниз: центральный блок поворачивается и меняет слои под каждый этап — биографию lvzhweb, типы сайтов с ценами от 150 грн, нарезки и выход в поиск.
+    </p>
+    <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-tg" style="padding: 12px 22px; font-size: 0.96rem;">
+      Открыть Telegram @lvzhweb →
+    </a>
+  </section>
+
+  <main class="scroll-stage" id="scrollStage">
+    <!-- ЛЕВАЯ ЧАСТЬ: ДВИГАЕТСЯ ПРИ СКРОЛЛЕ -->
+    <aside class="sticky-box">
+      <div class="device-3d" id="device3d">
+        <div class="active-stage-badge" id="stageBadge">ШАГ 01 / БИОГРАФИЯ</div>
+        <div class="device-title" id="deviceTitle">Кто я и как начал lvzhweb</div>
+        <p class="device-desc" id="deviceDesc">
+          Начинал с интереса к сайтам, интерфейсам и эффектам: собирал тестовые экраны, нарезки и игровые задумки, а затем перешёл к сайтам под бизнес и поиск.
+        </p>
+        <div class="layer-bar">
+          <div class="layer-fill" id="layerFill"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span class="device-price" id="devicePrice">Старт: от 150 грн</span>
+          <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-tg" style="padding: 8px 14px; font-size: 0.84rem;">
+            Написать @lvzhweb
+          </a>
+        </div>
       </div>
-    </section>
+    </aside>
 
-    <!-- ВКЛАДКИ -->
-    <nav class="sticker-tabs" aria-label="Разделы lvzhweb">
-      <button class="s-tab active" data-scene="about" onclick="showScene('about')">Кто я и как начал</button>
-      <button class="s-tab" data-scene="websites" onclick="showScene('websites')">Какие сайты делаю • от 150 грн</button>
-      <button class="s-tab" data-scene="video-games" onclick="showScene('video-games')">Нарезки и игры • от 150 грн</button>
-      <button class="s-tab" data-scene="search" onclick="showScene('search')">Как вбить в поиск • от 150 грн</button>
-      <button class="s-tab" data-scene="contacts" onclick="showScene('contacts')">Связь @lvzhweb</button>
-    </nav>
+    <!-- ПРАВАЯ ЧАСТЬ: ЭТАПЫ ПРИ ПРОКРУТКЕ -->
+    <div class="steps-col">
+      <article class="step-card is-focus"
+        data-badge="ШАГ 01 / БИОГРАФИЯ"
+        data-title="Кто я и как начал lvzhweb"
+        data-desc="От первых экспериментов с экранами, играми и оформлением нарезок до создания сайтов, подготовки к поиску и работы по проекту lvzhweb."
+        data-price="Старт: от 150 грн"
+        data-progress="25%">
+        <div class="step-num">01 • БИОГРАФИЯ И СТАРТ</div>
+        <h2>Кто я и как начал</h2>
+        <p>
+          Делаю сайты и цифровые проекты с акцентом на живое движение, понятную структуру и быстрый контакт. Начинал с практики и разбора того, как устроены страницы, эффекты и интерфейсы.
+        </p>
+        <ul class="step-list">
+          <li>Сначала собирал эксперименты, экраны и идеи для себя</li>
+          <li>Затем перешёл к сайтам для бизнеса, меню, услуг и поиска</li>
+          <li>Подключил GitHub Pages и Google Search Console</li>
+        </ul>
+        <span class="price-inline">Прайс от 150 грн</span>
+      </article>
 
-    <!-- СЦЕНЫ -->
-    <main class="stage">
-      <!-- 1. КТО Я И КАК НАЧАЛ -->
-      <section id="scene-about" class="scene active">
-        <div class="scene-title-box">
-          <h2>Кто я и как начал lvzhweb</h2>
-          <p>От первых экспериментов и эффектов до реальных сайтов и выхода в поиск.</p>
-        </div>
-        <div class="cards-grid">
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-pink">КТО Я</span>
-              <h3>Автор проекта lvzhweb</h3>
-              <p>Собираю сайты, страницы с меню и ценами, инструменты и концепты с живой подачей, понятными кнопками и адаптацией под телефоны.</p>
-              <ul class="toon-list">
-                <li>Прямое общение в Telegram @lvzhweb</li>
-                <li>Фокус на скорость, читаемость и эффект</li>
-                <li>Поддержка на старте и при доработках</li>
-              </ul>
-            </div>
-            <span class="card-price">от 150 грн</span>
-          </div>
+      <article class="step-card"
+        data-badge="ШАГ 02 / САЙТЫ И ПРАЙС"
+        data-title="Сайты для кофеен, услуг и каталогов"
+        data-desc="Собираю страницы с меню и ценами, лендинги под услуги, витрины товаров и промо-страницы с плавными анимациями и адаптацией под телефон."
+        data-price="Сайты: от 150 грн"
+        data-progress="50%">
+        <div class="step-num">02 • КАКИЕ САЙТЫ ДЕЛАЮ</div>
+        <h2>Сайты и цены от 150 грн</h2>
+        <p>
+          Каждый сайт настраивается под задачу: показать напитки и цены в кофейне, расписать услугу или презентовать проект.
+        </p>
+        <ul class="step-list">
+          <li>Сайт кофейни с меню и ценами — от 150 грн</li>
+          <li>Лендинг под услуги или личный бренд — от 250 грн</li>
+          <li>Каталог / промо-страница с разделами — от 400 грн</li>
+        </ul>
+        <span class="price-inline">Базовый сайт — от 150 грн</span>
+      </article>
 
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-cyan">КАК НАЧАЛ</span>
-              <h3>С чего всё началось</h3>
-              <p>Начинал с интереса к интерфейсам, играм и оформлению видео: нравилось крутить экраны, подбирать шрифты, делать плашки, текст и сплит-скрин.</p>
-              <ul class="toon-list">
-                <li>Сначала собирал тестовые страницы и задумки</li>
-                <li>Потом стал делать сайты под задачи и поиск</li>
-                <li>Подключил Search Console и развиваю lvzhweb</li>
-              </ul>
-            </div>
-            <span class="card-price">от 150 грн</span>
-          </div>
-        </div>
-      </section>
+      <article class="step-card"
+        data-badge="ШАГ 03 / НАРЕЗКИ И ИГРЫ"
+        data-title="Нарезки видео, текст и игровые экраны"
+        data-desc="Оформление вертикальных нарезок с текстом, баннерами и сплит-скрином, а также игровые концепты и интерактивные экраны."
+        data-price="Нарезки и экраны: от 150 грн"
+        data-progress="75%">
+        <div class="step-num">03 • КОНТЕНТ И ИГРОВЫЕ ИДЕИ</div>
+        <h2>Нарезки, сплит-скрин и игры</h2>
+        <p>
+          Помогаю оформить ролики и экраны так, чтобы удержать внимание с первых секунд: подписи, плашки, разделение экрана и живые анимации.
+        </p>
+        <ul class="step-list">
+          <li>Оформление нарезок и сплит-скрина — от 150 грн</li>
+          <li>Игровые концепты и интерактивные экраны — от 200 грн</li>
+        </ul>
+        <span class="price-inline">От 150 грн</span>
+      </article>
 
-      <!-- 2. КАКИЕ САЙТЫ ДЕЛАЮ + ПРАЙС -->
-      <section id="scene-websites" class="scene">
-        <div class="scene-title-box">
-          <h2>Какие сайты я могу сделать и прайс</h2>
-          <p>Выбирай формат под свою задачу — цены начинаются от 150 грн.</p>
-        </div>
-        <div class="cards-grid">
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-yellow">КОФЕЙНЯ / МЕНЮ</span>
-              <h3>Сайт кофейни с меню и ценами</h3>
-              <p>Напитки, десерты, цены, акции, адрес и кнопка перехода в чат — чтобы гости быстро посмотрели меню с телефона.</p>
-              <ul class="toon-list">
-                <li>Карточки позиций и цены</li>
-                <li>Анимации и удобный скролл</li>
-                <li>Быстрая связь в один тап</li>
-              </ul>
-            </div>
-            <span class="card-price">от 150 грн</span>
-          </div>
+      <article class="step-card"
+        data-badge="ШАГ 04 / ВЫВОД В ПОИСК"
+        data-title="Как сделать, чтобы сайт вбивало в поиск"
+        data-desc="Подключаем мета-теги, заголовки, описания и отправляем страницу на индексирование, чтобы сайт мог появляться в поисковой выдаче."
+        data-price="Поиск и индексация: от 150 грн"
+        data-progress="100%">
+        <div class="step-num">04 • ПОИСК И ИНДЕКСАЦИЯ</div>
+        <h2>Вывод сайта в поиск</h2>
+        <p>
+          Одной кнопки отправки в индекс мало — важны понятные заголовки, тексты под запросы и корректная структура страницы.
+        </p>
+        <ul class="step-list">
+          <li>Базовая настройка мета-тегов и отправка в индекс — от 150 грн</li>
+          <li>Структура и тексты под поисковые запросы — от 350 грн</li>
+        </ul>
+        <span class="price-inline">От 150 грн</span>
+      </article>
+    </div>
+  </main>
 
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-pink">УСЛУГИ / ЛИЧНЫЙ САЙТ</span>
-              <h3>Лендинг под услуги или эксперта</h3>
-              <p>Страница, которая цепляет с первого экрана, показывает преимущества и ведёт клиента в Telegram @lvzhweb или на звонок.</p>
-              <ul class="toon-list">
-                <li>Яркий первый экран и анимации</li>
-                <li>Блоки услуг, ответов и контактов</li>
-                <li>Адаптив под ПК и смартфон</li>
-              </ul>
-            </div>
-            <span class="card-price">от 250 грн</span>
-          </div>
-
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-lime">КАТАЛОГ / ПРОМО</span>
-              <h3>Витрина товаров, прайс или промо</h3>
-              <p>Несколько разделов, подборки позиций, кнопки действий и эффекты под магазин, игру, событие или пакет предложений.</p>
-              <ul class="toon-list">
-                <li>Несколько блоков и категорий</li>
-                <li>Интерактивные кнопки и переходы</li>
-                <li>Подготовка под поисковую выдачу</li>
-              </ul>
-            </div>
-            <span class="card-price">от 400 грн</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. НАРЕЗКИ И ИГРЫ + ПРАЙС -->
-      <section id="scene-video-games" class="scene">
-        <div class="scene-title-box">
-          <h2>Нарезки видео, игровые задумки и экраны</h2>
-          <p>Не только веб-страницы — делаю интерфейсы и концепты под контент и игры.</p>
-        </div>
-        <div class="cards-grid">
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-cyan">НАРЕЗКИ ВИДЕО</span>
-              <h3>Оформление и экраны для роликов</h3>
-              <p>Яркий текст, баннеры, подписи и сплит-скрин с фоновыми кадрами или персонажами для коротких вертикальных видео.</p>
-              <ul class="toon-list">
-                <li>Сплит-скрин и компоновка кадра</li>
-                <li>Заметные плашки и заголовки</li>
-                <li>Динамичная подача под зрителя</li>
-              </ul>
-            </div>
-            <span class="card-price">от 150 грн</span>
-          </div>
-
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-yellow">ИГРЫ И ПРОТОТИПЫ</span>
-              <h3>Игровые экраны и утилиты</h3>
-              <p>Прототипы игр, промо-страницы под релизы и небольшие инструменты с анимациями и понятным интерфейсом.</p>
-              <ul class="toon-list">
-                <li>Игровая логика и интерактив</li>
-                <li>Пружинистые кнопки и эффекты</li>
-                <li>Быстрый запуск идеи</li>
-              </ul>
-            </div>
-            <span class="card-price">от 200 грн</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. КАК ВБИТЬ В ПОИСК + ПРАЙС -->
-      <section id="scene-search" class="scene">
-        <div class="scene-title-box">
-          <h2>Сколько стоит сделать сайт, чтобы его вбивало в поиск</h2>
-          <p>Отправить ссылку в индекс — первый шаг; чтобы люди находили сайт по запросам, нужны теги и тексты.</p>
-        </div>
-        <div class="cards-grid">
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-lime">БАЗА ПОИСКА</span>
-              <h3>Подключение и запрос индексации</h3>
-              <p>Настраиваю базовые мета-теги, проверяю доступность страницы и отправляю ссылку на сканирование.</p>
-              <ul class="toon-list">
-                <li>Title, description и мета-теги</li>
-                <li>Проверка и отправка URL в индекс</li>
-                <li>Базовая настройка страницы</li>
-              </ul>
-            </div>
-            <span class="card-price">от 150 грн</span>
-          </div>
-
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-pink">ПОД ЗАПРОСЫ</span>
-              <h3>Структура и тексты под поиск</h3>
-              <p>Прописываю заголовки, описания и разделы под то, что реально ищут люди: услугу, нишу, локацию и предложения.</p>
-              <ul class="toon-list">
-                <li>Тексты под поисковые формулировки</li>
-                <li>Понятная структура заголовков</li>
-                <li>Контроль после публикации</li>
-              </ul>
-            </div>
-            <span class="card-price">от 350 грн</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. СВЯЗЬ -->
-      <section id="scene-contacts" class="scene">
-        <div class="scene-title-box">
-          <h2>Связь с lvzhweb</h2>
-          <p>Пиши в Telegram @lvzhweb или звони по номеру +1 606 898 1028.</p>
-        </div>
-        <div class="cards-grid">
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-pink">TELEGRAM</span>
-              <h3>@lvzhweb</h3>
-              <p>Скидывай задачу, какой сайт нужен, примеры или вопросы по цене от 150 грн.</p>
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-              <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="sticker-link tg-btn">Открыть @lvzhweb</a>
-              <button class="copy-mini" onclick="copyText('@lvzhweb', this)">Копировать</button>
-            </div>
-          </div>
-
-          <div class="toon-card">
-            <div>
-              <span class="badge-chip c-cyan">ТЕЛЕФОН</span>
-              <h3>+1 606 898 1028</h3>
-              <p>Прямой номер для звонка и быстрой связи.</p>
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-              <a href="tel:+16068981028" class="sticker-link ph-btn">Позвонить</a>
-              <button class="copy-mini" onclick="copyText('+1 606 898 1028', this)">Копировать</button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
+  <!-- ПЕРЕХОДНИК В TELEGRAM -->
+  <section class="tg-bridge">
+    <div class="bridge-box">
+      <div>
+        <h2>Готов обсудить сайт или нарезки?</h2>
+        <p>
+          Жми кнопку перехода в Telegram @lvzhweb или звони по номеру +1 606 898 1028 — скидывай задачу, подскажу по формату и цене от 150 грн.
+        </p>
+      </div>
+      <div class="bridge-actions">
+        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn-bridge-main">
+          Перейти в Telegram @lvzhweb
+        </a>
+        <a href="tel:+16068981028" class="btn-bridge-sec">+1 606 898 1028</a>
+      </div>
+    </div>
+  </section>
 
   <script>
-    function showScene(name) {
-      document.querySelectorAll('.s-tab').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.scene === name);
+    const scrollBar = document.getElementById('scrollBar');
+    const device3d = document.getElementById('device3d');
+    const stageBadge = document.getElementById('stageBadge');
+    const deviceTitle = document.getElementById('deviceTitle');
+    const deviceDesc = document.getElementById('deviceDesc');
+    const devicePrice = document.getElementById('devicePrice');
+    const layerFill = document.getElementById('layerFill');
+    const stepCards = document.querySelectorAll('.step-card');
+
+    function updateOnScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollBar.style.width = pct + '%';
+
+      // Плавный поворот и наклон 3D-макета в зависимости от глубины прокрутки
+      const rotateY = Math.sin(pct * 0.045) * 9;
+      const rotateX = 4 - (pct / 100) * 8;
+      const translateY = Math.sin(pct * 0.06) * 8;
+      device3d.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(${translateY.toFixed(2)}px)`;
+
+      // Определяем активную карточку у центра экрана
+      const center = window.innerHeight * 0.45;
+      let activeCard = stepCards[0];
+      let bestDist = Infinity;
+
+      stepCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height / 2;
+        const dist = Math.abs(cardCenter - center);
+        if (dist < bestDist) {
+          bestDist = dist;
+          activeCard = card;
+        }
       });
-      document.querySelectorAll('.scene').forEach((sc) => {
-        sc.classList.toggle('active', sc.id === 'scene-' + name);
-      });
+
+      stepCards.forEach((c) => c.classList.toggle('is-focus', c === activeCard));
+
+      if (activeCard) {
+        stageBadge.textContent = activeCard.dataset.badge;
+        deviceTitle.textContent = activeCard.dataset.title;
+        deviceDesc.textContent = activeCard.dataset.desc;
+        devicePrice.textContent = activeCard.dataset.price;
+        layerFill.style.width = activeCard.dataset.progress;
+      }
     }
 
-    function copyText(val, btn) {
-      navigator.clipboard.writeText(val).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = 'Скопировано!';
-        setTimeout(() => { btn.textContent = prev; }, 1400);
-      });
-    }
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    updateOnScroll();
   </script>
 </body>
 </html>
