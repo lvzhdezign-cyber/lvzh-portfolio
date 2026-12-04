@@ -4,94 +4,99 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="google-site-verification" content="ggynbtSsoNecYUxSoXFn6CmPBye012Djfx4bUUMWkZQ" />
-<meta name="description" content="lvzhweb — делаю сайты, оформляю нарезки и помогаю сайту попасть в поиск Google. Цены от 150 грн. Telegram @lvzhweb." />
+<meta name="description" content="lvzhweb — делаю сайты с 3D и анимациями: простая страница от 100 грн, сайт с меню и услугами от 200 грн, 3D-сайт от 300 грн. Telegram @lvzhweb." />
 <meta name="theme-color" content="#000000" />
-<title>lvzhweb — сайты, нарезки, поиск Google</title>
+<title>lvzhweb — сайты с 3D и анимациями</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
-:root{
-  --bg:#000; --fg:#fff; --mid:#a3a3a3; --dim:#5c5c5c; --line:rgba(255,255,255,.16);
-  color-scheme:dark;
-}
+:root{--bg:#000;--fg:#fff;--mid:#9b9b9b;--dim:#5a5a5a;--line:rgba(255,255,255,.14);--lime:#c8ff1a;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--fg);font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.65;
-  overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--fg);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
 a{color:inherit}
-:focus-visible{outline:2px solid #fff;outline-offset:4px}
-
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-.shade{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%)}
-.rail{position:fixed;top:0;left:0;right:0;height:2px;z-index:70}
-.rail i{display:block;height:100%;width:0;background:#fff}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.65) 100%)}
+.rail{position:fixed;top:0;left:0;right:0;height:3px;z-index:70}
+.rail i{display:block;height:100%;width:0;background:var(--lime)}
 
-header{position:fixed;top:0;left:0;right:0;z-index:60;padding:calc(18px + env(safe-area-inset-top,0px)) 28px 18px;
-  display:flex;justify-content:space-between;align-items:center}
-.brand{font-family:'Instrument Serif',serif;font-size:1.7rem;text-decoration:none;letter-spacing:.01em}
-nav{display:flex;gap:26px;align-items:center;font-size:.92rem;font-weight:500}
+header{position:fixed;top:0;left:0;right:0;z-index:60;padding:calc(16px + env(safe-area-inset-top,0px)) 26px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.logo svg{width:26px;height:26px;flex:none}
+nav{display:flex;gap:26px;align-items:center;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 nav a{text-decoration:none;color:var(--mid);transition:color .2s}
 nav a:hover{color:#fff}
-nav .tg{color:#000;background:#fff;padding:9px 18px;border-radius:999px;font-weight:600}
-nav .tg:hover{color:#000;background:#d9d9d9}
+nav .tg{color:#000;background:var(--lime);padding:10px 18px;border-radius:999px}
+nav .tg:hover{color:#000;filter:brightness(1.08)}
 
 main{position:relative;z-index:5}
-section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-  width:min(1080px,100% - 56px);margin:0 auto;padding:120px 0 80px}
-.col{max-width:560px}
-h1,h2{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
-h1{font-size:clamp(3.4rem,9.5vw,7.4rem)}
-h1 em,h2 em{font-style:italic;color:var(--mid)}
-h2{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:26px}
-p.lead{font-size:1.2rem;color:var(--mid);margin:28px 0 38px;max-width:30em}
+section{width:min(1120px,100% - 52px);margin:0 auto;padding:120px 0 90px}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:110px}
+#big{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(2.6rem,12.5vw,10.5rem);line-height:1;letter-spacing:-.03em;color:#fff;text-transform:uppercase;transition:transform .18s ease-out;will-change:transform;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1}}
+.hero p.lead{max-width:30em;margin:34px auto 34px;font-size:clamp(1rem,2vw,1.2rem);color:var(--mid)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:15px 28px;border-radius:999px;border:1.5px solid var(--lime);transition:.25s}
+.btn.solid{background:var(--lime);color:#000}
+.btn.solid:hover{background:transparent;color:var(--lime)}
+.btn.line{color:var(--lime)}
+.btn.line:hover{background:var(--lime);color:#000}
+
+h2{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(2rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:28px}
+h2 em{font-style:normal;color:var(--lime)}
 p{color:var(--mid)}
-p + p{margin-top:16px}
-.tag{color:var(--dim);font-size:.9rem;margin-bottom:22px}
+p+p{margin-top:16px}
 
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;padding:14px 26px;border-radius:999px;border:1px solid #fff;transition:.25s}
-.btn.solid{background:#fff;color:#000}
-.btn.solid:hover{background:transparent;color:#fff}
-.btn.line:hover{background:#fff;color:#000}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.about .txt p{font-size:1.1rem;color:#cfcfcf}
+.facts{border-top:1px solid var(--line)}
+.facts div{padding:22px 0;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-family:'Unbounded',sans-serif;font-size:1rem;color:var(--lime);margin-bottom:4px}
+.facts span{color:var(--mid);font-size:.95rem}
 
-/* About */
-.facts{margin-top:34px;border-top:1px solid var(--line)}
-.facts div{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
-.facts dt,.facts b{color:#fff;font-weight:600;font-size:.95rem}
-.facts span{color:var(--mid);font-size:.97rem}
+#work{min-height:175vh;display:flex;flex-direction:column;justify-content:space-between}
+.types{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.types span{padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.6);font-weight:700;font-size:.9rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cap{font-size:.85rem;color:var(--dim);margin-top:16px}
 
-/* Services */
-.list{border-top:1px solid var(--line);max-width:760px}
-.item{display:grid;grid-template-columns:1fr 1.5fr;gap:26px;padding:28px 0;border-bottom:1px solid var(--line);transition:padding-left .3s}
-.item:hover{padding-left:12px}
-.item h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:2rem;line-height:1.1}
-.item p{font-size:.98rem}
+#price{position:relative}
+.ghost{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(5rem,26vw,19rem);color:rgba(255,255,255,.045);pointer-events:none;white-space:nowrap;line-height:1}
+#price h2,#price .sub{position:relative}
+.sub{max-width:34em;margin-bottom:44px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:30px 26px;border-radius:26px;background:#0a0a0a;border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.plan:hover{transform:translateY(-8px);border-color:rgba(200,255,26,.55)}
+.plan small{font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.plan h3{font-family:'Unbounded',sans-serif;font-size:1.3rem;font-weight:700;margin:12px 0 18px;line-height:1.15}
+.sum{font-family:'Unbounded',sans-serif;font-weight:900;font-size:3.2rem;line-height:1;letter-spacing:-.03em}
+.sum span{font-size:1rem;font-weight:700;margin-left:8px;color:var(--mid)}
+.plan p{font-size:.95rem;margin:16px 0}
+.plan ul{list-style:none;display:grid;gap:9px;margin:4px 0 26px;font-size:.93rem;color:#d6d6d6}
+.plan li::before{content:"+";color:var(--lime);font-weight:900;margin-right:10px}
+.plan .btn{margin-top:auto;text-align:center}
+.plan.hl{background:var(--lime);color:#000;border-color:var(--lime);box-shadow:0 0 80px rgba(200,255,26,.28)}
+.plan.hl small,.plan.hl p,.plan.hl ul,.plan.hl .sum span{color:#222}
+.plan.hl li::before{color:#000}
+.plan.hl .btn{background:#000;color:#fff;border-color:#000}
+.plan.hl .btn:hover{background:transparent;color:#000}
+.note{margin-top:24px;font-size:.9rem;color:var(--dim)}
 
-/* Price */
-.prices{max-width:820px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:1.1fr 1.5fr auto;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
-.row h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:2rem;line-height:1.1}
-.row p{font-size:.97rem}
-.row .sum{font-family:'Instrument Serif',serif;font-size:2.2rem;color:#fff;white-space:nowrap}
-.note{margin-top:22px;font-size:.92rem;color:var(--dim);max-width:34em}
+.links{max-width:640px;border-top:1px solid var(--line);margin-top:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.05rem;transition:padding-left .3s,color .2s}
+.links a:hover{padding-left:14px;color:var(--lime)}
+.links span{color:var(--mid);font-family:'Manrope',sans-serif;font-weight:500;font-size:1rem}
+footer{position:relative;z-index:5;padding:26px 26px calc(34px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
 
-/* Contact */
-.links{display:grid;gap:0;max-width:520px;border-top:1px solid var(--line);margin-top:10px}
-.links a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.15rem;font-weight:500;transition:padding-left .3s,color .2s}
-.links a:hover{padding-left:12px}
-.links span{color:var(--mid);font-weight:400}
-footer{position:relative;z-index:5;padding:30px 28px calc(36px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-@media(max-width:720px){
-  header{padding-left:18px;padding-right:18px}
+@media(max-width:820px){
   nav a:not(.tg){display:none}
-  .shade{background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.9) 100%)}
-  .facts div,.item,.row{grid-template-columns:1fr;gap:8px}
-  .row .sum{font-size:1.8rem}
+  header{padding-left:16px;padding-right:16px}
+  .about{grid-template-columns:1fr;gap:34px}
+  .plans{grid-template-columns:1fr}
+  #work{min-height:150vh}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item,.links a{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#big{animation:none;transition:none}.plan,.links a{transition:none}}
 </style>
 </head>
 <body>
@@ -100,63 +105,91 @@ footer{position:relative;z-index:5;padding:30px 28px calc(36px + env(safe-area-i
 <div class="shade"></div>
 
 <header>
-  <a class="brand" href="#top">lvzhweb</a>
+  <a class="logo" href="#top" aria-label="lvzhweb — наверх">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c8ff1a"/><path d="M7 9l6 14 3-7 3 7 6-14" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    lvzhweb
+  </a>
   <nav aria-label="Навигация">
     <a href="#about">Обо мне</a>
-    <a href="#work">Работа</a>
+    <a href="#work">Проекты</a>
     <a href="#price">Цены</a>
+    <a href="#contact">Связь</a>
     <a class="tg" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Telegram</a>
   </nav>
 </header>
 
 <main id="top">
-  <section>
-    <div class="col">
-      <p class="tag">lvzhweb · сайты, нарезки, поиск</p>
-      <h1>Сайты <em>без лишнего</em></h1>
-      <p class="lead">Делаю сайты, оформляю экраны для нарезок и помогаю странице попасть в поиск Google. Работаю один, цены от 150 грн.</p>
-      <div class="btns">
-        <a class="btn solid" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
-        <a class="btn line" href="#price">Смотреть цены</a>
-      </div>
+  <section class="hero">
+    <h1 id="big">lvzhweb</h1>
+    <p class="lead">Делаю сайты с 3D и анимациями. Один человек: от идеи до публикации и выхода в Google.</p>
+    <div class="btns">
+      <a class="btn solid" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+      <a class="btn line" href="#price">Смотреть цены</a>
     </div>
   </section>
 
   <section id="about">
-    <div class="col">
-      <h2>Обо мне</h2>
-      <p>Я начинал не с заказов, а с интереса: как устроены интерфейсы, эффекты и анимации. Потом занялся нарезками и игровыми идеями, а сейчас делаю сайты под конкретные задачи.</p>
-      <p>Всё, что вижу в прайсе, я делаю сам: от первой версии до публикации.</p>
+    <div class="about">
+      <div class="txt">
+        <h2>Обо <em>мне</em></h2>
+        <p>Я lvzhweb. Всё началось с интереса к тому, как устроены интерфейсы, визуальные эффекты и игровые идеи. Со временем я собрал практику и начал делать сайты под реальные задачи.</p>
+        <p>Сейчас делаю сайты для кофеен с меню и ценами, страницы услуг и личного бренда, каталоги и промо-страницы. Они открываются на телефоне и компьютере. Помогаю подтвердить сайт в Google Search Console и отправить его на индексацию.</p>
+      </div>
       <div class="facts">
-        <div><b>Начало</b><span>Интерфейсы, эффекты, игровые идеи</span></div>
-        <div><b>Практика</b><span>Нарезки: текст, баннеры, сплит-скрин</span></div>
-        <div><b>Сейчас</b><span>Сайты с адаптацией под телефон и подключение к Google Search Console</span></div>
+        <div><b>Работаю один</b><span>Вы общаетесь напрямую со мной, без посредников.</span></div>
+        <div><b>3D и анимации</b><span>Сайт реагирует на прокрутку и движения мыши.</span></div>
+        <div><b>Выход в поиск</b><span>Мета-теги, Search Console, отправка в индекс.</span></div>
       </div>
     </div>
   </section>
 
   <section id="work">
-    <h2>Чем <em>занимаюсь</em></h2>
-    <div class="list">
-      <div class="item"><h3>Сайты</h3><p>Кофейни с меню и ценами, страницы услуг, личный бренд, каталоги и лендинги. Открываются на телефоне и компьютере.</p></div>
-      <div class="item"><h3>Нарезки</h3><p>Оформление экранов для видео: текст, баннеры, сплит-скрин.</p></div>
-      <div class="item"><h3>Поиск Google</h3><p>Мета-теги, подтверждение сайта в Search Console и отправка страниц на индексацию.</p></div>
+    <div>
+      <h2>Какие сайты <em>делаю</em></h2>
+      <p style="max-width:30em">Листайте вниз: экраны ниже показывают стиль работ.</p>
+    </div>
+    <div>
+      <div class="types"><span>Кофейни: меню и цены</span><span>Услуги и личный бренд</span><span>Каталоги</span><span>Промо-страницы</span></div>
+      <p class="cap">Экраны в 3D — примеры стиля, а не реальные заказы.</p>
     </div>
   </section>
 
   <section id="price">
-    <h2>Цены</h2>
-    <div class="prices">
-      <div class="row"><h3>Нарезки</h3><p>Оформление экранов для нарезок.</p><span class="sum">от 150 грн</span></div>
-      <div class="row"><h3>Сайт</h3><p>Страница под вашу задачу, с адаптацией под телефон.</p><span class="sum">от 150 грн</span></div>
-      <div class="row"><h3>Поиск Google</h3><p>Мета-теги, Search Console, индексация.</p><span class="sum">от 150 грн</span></div>
+    <div class="ghost" aria-hidden="true">ЦЕНЫ</div>
+    <h2>Цена <em>зависит</em><br/>от сайта</h2>
+    <p class="sub">Выберите тип сайта. Чем сложнее задача, тем выше цена.</p>
+    <div class="plans">
+      <article class="plan">
+        <small>Простая страница</small>
+        <h3>Старт</h3>
+        <div class="sum">100<span>грн</span></div>
+        <p>Одна страница с контактами и ссылкой на Telegram.</p>
+        <ul><li>Адаптация под телефон</li><li>Аккуратный дизайн</li><li>Базовые мета-теги</li></ul>
+        <a class="btn line" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+      <article class="plan hl">
+        <small>Меню, услуги, каталог</small>
+        <h3>Сайт</h3>
+        <div class="sum">200<span>грн</span></div>
+        <p>Несколько блоков: меню с ценами, список услуг или каталог.</p>
+        <ul><li>Всё из тарифа «Старт»</li><li>Меню, цены, услуги</li><li>Google Search Console</li></ul>
+        <a class="btn solid" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+      <article class="plan">
+        <small>3D и анимации</small>
+        <h3>3D-сайт</h3>
+        <div class="sum">300<span>грн</span></div>
+        <p>Сайт с 3D-сценой и анимациями при прокрутке, под вашу идею.</p>
+        <ul><li>Всё из тарифа «Сайт»</li><li>3D-анимации</li><li>Свой стиль и идея</li></ul>
+        <a class="btn line" href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
     </div>
-    <p class="note">«От» значит, что итоговая сумма зависит от задачи. Напишите, что нужно, и я назову цену до начала работы.</p>
+    <p class="note">Если задача нестандартная, напишите мне: назову точную цену до начала работы.</p>
   </section>
 
   <section id="contact">
     <h2>Связь</h2>
-    <p style="max-width:28em">Опишите задачу в Telegram или позвоните. Отвечу и скажу, сколько это стоит.</p>
+    <p style="max-width:28em;margin-bottom:26px">Опишите, какой сайт нужен, и я отвечу с ценой и сроком.</p>
     <div class="links">
       <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">Telegram <span>@lvzhweb</span></a>
       <a href="tel:+16068981028">Телефон <span>+1 606 898 1028</span></a>
@@ -164,150 +197,132 @@ footer{position:relative;z-index:5;padding:30px 28px calc(36px + env(safe-area-i
   </section>
 </main>
 
-<footer><span>lvzhweb</span><span>Сайты, нарезки, поиск Google — от 150 грн</span></footer>
+<footer><span>© lvzhweb</span><span>Сайты с 3D от 100 грн</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bar = document.getElementById('bar');
-  var prog = 0, mx = 0, my = 0;
+  var bar = document.getElementById('bar'), big = document.getElementById('big'), work = document.getElementById('work');
+  var mx = 0, my = 0;
+
+  /* объёмный заголовок: слои тени */
+  var sh = [];
+  for (var i = 1; i <= 16; i++){ var c = Math.round(238 - i*11); sh.push(i+'px '+i+'px 0 rgb('+c+','+c+','+c+')'); }
+  sh.push('26px 34px 70px rgba(200,255,26,.3)');
+  big.style.textShadow = sh.join(',');
 
   function onScroll(){
     var m = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    prog = Math.min(1, Math.max(0, scrollY / m));
-    bar.style.width = (prog * 100).toFixed(1) + '%';
+    bar.style.width = (Math.min(1, scrollY/m)*100).toFixed(1) + '%';
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  addEventListener('pointermove', function(e){ mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; }, {passive:true});
+  addEventListener('pointermove', function(e){
+    mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5;
+    if (!reduce) big.style.transform = 'perspective(1000px) rotateY('+(mx*18).toFixed(1)+'deg) rotateX('+(-my*14).toFixed(1)+'deg)';
+  }, {passive:true});
 
   if (!window.THREE) return;
-  var canvas = document.getElementById('gl'), renderer;
-  try { renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true}); } catch(e){ return; }
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas:document.getElementById('gl'), antialias:true, alpha:true}); } catch(e){ return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-
   var scene = new THREE.Scene();
-  var cam = new THREE.PerspectiveCamera(45, 1, .1, 200);
-  cam.position.set(0, 0, 12);
+  scene.fog = new THREE.FogExp2(0x000000, .028);
+  var cam = new THREE.PerspectiveCamera(50, 1, .1, 200);
 
-  /* Процедурная чёрно-белая текстура планеты */
-  function hash(x, y){ var n = Math.sin(x*127.1 + y*311.7) * 43758.5453; return n - Math.floor(n); }
-  function noise(x, y){
-    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-    var u = xf*xf*(3-2*xf), v = yf*yf*(3-2*yf);
-    var a = hash(xi,yi), b = hash(xi+1,yi), c = hash(xi,yi+1), d = hash(xi+1,yi+1);
-    return a + (b-a)*u + (c-a)*v + (a-b-c+d)*u*v;
+  var LIME = 0xc8ff1a;
+
+  /* сердце из частиц */
+  var HN = 1200, hp = new Float32Array(HN*3);
+  for (var a = 0; a < HN; a++){
+    var t = Math.random()*6.2832;
+    var hx = 16*Math.pow(Math.sin(t),3);
+    var hy = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+    hp[a*3] = hx*.21 + (Math.random()-.5)*.7;
+    hp[a*3+1] = hy*.21 + (Math.random()-.5)*.7;
+    hp[a*3+2] = (Math.random()-.5)*1.4;
   }
-  function fbm(x, y){ var s = 0, a = .5; for (var o = 0; o < 5; o++){ s += a*noise(x, y); x *= 2.02; y *= 2.02; a *= .5; } return s; }
+  var hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.BufferAttribute(hp, 3));
+  var hmat = new THREE.PointsMaterial({color:LIME, size:.09, transparent:true, opacity:1, blending:THREE.AdditiveBlending, depthWrite:false});
+  var heart = new THREE.Points(hg, hmat); heart.position.set(0, .4, -2); scene.add(heart);
 
-  var W = 1024, H = 512, tc = document.createElement('canvas'); tc.width = W; tc.height = H;
-  var tctx = tc.getContext('2d'), img = tctx.createImageData(W, H);
-  for (var y = 0; y < H; y++){
-    for (var x = 0; x < W; x++){
-      var u = x / W * 8, v = y / H * 4;
-      var bands = Math.sin(v * 5 + fbm(u*.6, v*.6) * 4) * .5 + .5;
-      var land = fbm(u, v);
-      var g = land > .55 ? .55 + (land - .55) * 1.6 : .08 + bands * .28 + land * .2;
-      g = Math.max(0, Math.min(1, g)) * 255;
-      var i = (y * W + x) * 4;
-      img.data[i] = img.data[i+1] = img.data[i+2] = g; img.data[i+3] = 255;
-    }
+  /* искры по всей глубине */
+  function sparks(n, col, size, op){
+    var p = new Float32Array(n*3);
+    for (var k = 0; k < n; k++){ p[k*3] = (Math.random()-.5)*50; p[k*3+1] = (Math.random()-.5)*28; p[k*3+2] = 16 - Math.random()*80; }
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    var pt = new THREE.Points(g, new THREE.PointsMaterial({color:col, size:size, transparent:true, opacity:op, blending:THREE.AdditiveBlending, depthWrite:false}));
+    scene.add(pt); return pt;
   }
-  tctx.putImageData(img, 0, 0);
-  var tex = new THREE.CanvasTexture(tc);
-  tex.anisotropy = 4;
+  var s1 = sparks(500, LIME, .09, .8), s2 = sparks(700, 0xffffff, .05, .5);
 
-  var sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-6, 3, 6); scene.add(sun);
-  scene.add(new THREE.AmbientLight(0xffffff, .06));
-
-  var planet = new THREE.Mesh(
-    new THREE.SphereGeometry(3, 96, 96),
-    new THREE.MeshStandardMaterial({map:tex, roughness:.92, metalness:0, bumpMap:tex, bumpScale:.6})
-  );
-  var group = new THREE.Group(); group.add(planet);
-
-  /* Тонкая атмосфера */
-  var atm = new THREE.Mesh(
-    new THREE.SphereGeometry(3.12, 64, 64),
-    new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.05, side:THREE.BackSide})
-  );
-  group.add(atm);
-
-  /* Кольцо */
-  var ring = new THREE.Mesh(
-    new THREE.RingGeometry(4.2, 5.6, 128, 1),
-    new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.22, side:THREE.DoubleSide})
-  );
-  ring.rotation.x = Math.PI/2 - .35; ring.rotation.y = .2;
-  group.add(ring);
-  var ring2 = new THREE.Mesh(
-    new THREE.RingGeometry(5.9, 6.0, 128, 1),
-    new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.4, side:THREE.DoubleSide})
-  );
-  ring2.rotation.copy(ring.rotation); group.add(ring2);
-
-  /* Спутник */
-  var moon = new THREE.Mesh(
-    new THREE.SphereGeometry(.45, 48, 48),
-    new THREE.MeshStandardMaterial({color:0xd4d4d4, roughness:1, bumpMap:tex, bumpScale:.8})
-  );
-  scene.add(moon);
-
-  /* Звёзды */
-  var N = 1400, p = new Float32Array(N*3);
-  for (var k = 0; k < N; k++){
-    var r = 40 + Math.random()*60, th = Math.random()*6.2832, ph = Math.acos(2*Math.random()-1);
-    p[k*3] = r*Math.sin(ph)*Math.cos(th); p[k*3+1] = r*Math.sin(ph)*Math.sin(th); p[k*3+2] = r*Math.cos(ph);
+  /* экраны сайтов */
+  var names = ['Кофейня','Услуги','Каталог','Промо','Бренд','Меню'];
+  function screen(i){
+    var c = document.createElement('canvas'); c.width = 512; c.height = 320;
+    var x = c.getContext('2d'), light = i % 3 === 0;
+    var bg = light ? '#efefec' : '#0d0d0d', fg = light ? '#111' : '#f4f4f4', mu = light ? '#c4c4c0' : '#2c2c2c', L = '#c8ff1a';
+    x.fillStyle = bg; x.fillRect(0,0,512,320);
+    x.fillStyle = mu;
+    for (var k = 0; k < 3; k++){ x.beginPath(); x.arc(22+k*16, 20, 4.5, 0, 6.2832); x.fill(); }
+    x.fillRect(290,16,52,8); x.fillRect(352,16,52,8); x.fillRect(414,16,52,8);
+    x.fillStyle = fg; x.font = '900 46px sans-serif'; x.fillText(names[i % 6].toUpperCase(), 28, 108);
+    x.fillStyle = mu; x.fillRect(28,128,300,9); x.fillRect(28,146,230,9);
+    x.fillStyle = L; x.fillRect(28,176,128,36);
+    x.fillStyle = '#000'; x.font = '800 15px sans-serif'; x.fillText('ЗАКАЗАТЬ', 48, 199);
+    for (var b = 0; b < 3; b++){ x.fillStyle = (b === i % 3) ? L : mu; x.fillRect(28 + b*160, 238, 142, 62); }
+    return new THREE.CanvasTexture(c);
   }
-  var sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  var stars = new THREE.Points(sg, new THREE.PointsMaterial({color:0xffffff, size:.22, sizeAttenuation:true, transparent:true, opacity:.8}));
-  scene.add(stars);
-
-  scene.add(group);
-
-  function place(){
-    var w = innerWidth, h = innerHeight, narrow = w < 720;
-    renderer.setSize(w, h, false);
-    cam.aspect = w/h;
-    cam.position.z = narrow ? 16 : 12;
-    cam.updateProjectionMatrix();
+  var panels = [];
+  for (var n = 0; n < 6; n++){
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.75), new THREE.MeshBasicMaterial({map:screen(n), side:THREE.DoubleSide}));
+    m.userData = {i:n, z:-8 - n*6, by:(n%3-1)*1.15};
+    scene.add(m); panels.push(m);
   }
-  addEventListener('resize', place); place();
 
-  var t = 0;
+  var narrow = false, z0 = 14, z1 = 8;
+  function resize(){
+    var w = innerWidth, h = innerHeight; narrow = w < 820;
+    renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix();
+    z0 = narrow ? 19 : 14; z1 = narrow ? 12 : 8;
+    heart.scale.setScalar(narrow ? .75 : 1);
+    panels.forEach(function(m){
+      var d = m.userData, side = d.i % 2 ? 1 : -1;
+      m.position.set(side*(narrow ? 1.7 : 4.8 + (d.i%3)*.35), d.by, d.z);
+      m.scale.setScalar(narrow ? .7 : 1);
+      d.rot = -side*.38;
+    });
+  }
+  addEventListener('resize', resize); resize();
+  cam.position.set(0, 0, z0);
+
+  var tt = 0;
   function frame(){
     requestAnimationFrame(frame);
-    if (!reduce) t += .004;
-    var narrow = innerWidth < 720;
+    if (!reduce) tt += .01;
 
-    /* планета справа, при прокрутке плавно плывёт и поворачивается */
-    var baseX = narrow ? 0 : 4.6;
-    var targetX = baseX - Math.sin(prog * Math.PI) * (narrow ? 0 : 3.2);
-    var targetY = (narrow ? 3.2 : 0) + (prog - .5) * 2;
-    group.position.x += (targetX - group.position.x) * .06;
-    group.position.y += (targetY - group.position.y) * .06;
-    var s = 1 + Math.sin(prog * Math.PI) * .22;
-    group.scale.setScalar(s);
+    var top = work.offsetTop, h = work.offsetHeight;
+    var pre = Math.min(1, scrollY / Math.max(1, top));
+    var g = Math.min(1, Math.max(0, (scrollY - (top - innerHeight*.5)) / Math.max(1, h - innerHeight*.5)));
+    var tz = g > 0 ? z1 + (-44 - z1)*g : z0 - (z0 - z1)*pre;
+    cam.position.z += (tz - cam.position.z) * .07;
+    cam.position.x += (mx*1.4 - cam.position.x) * .05;
+    cam.position.y += (-my*1 - cam.position.y) * .05;
+    cam.lookAt(cam.position.x*.3, cam.position.y*.3, cam.position.z - 10);
 
-    planet.rotation.y = t * 2 + prog * Math.PI * 4;
-    planet.rotation.x = .25 + my * .25;
-    group.rotation.z = -.2 + prog * .5;
-    group.rotation.y = mx * .3;
+    heart.rotation.y = Math.sin(tt*3)*.7 + mx*.5;
+    heart.rotation.x = my*.3;
+    var beat = 1 + Math.sin(tt*9)*.025;
+    heart.scale.setScalar((narrow ? .75 : 1) * beat);
+    hmat.opacity = Math.max(0, 1 - scrollY/(innerHeight*1.1));
 
-    var a = t * 6 + prog * Math.PI * 6;
-    moon.position.set(
-      group.position.x + Math.cos(a) * 7.2 * s,
-      group.position.y + Math.sin(a * .8) * 1.4 * s,
-      Math.sin(a) * 7.2 * s
-    );
-    moon.rotation.y += .01;
-
-    stars.rotation.y = t * .08 + prog * .6;
-    stars.rotation.x = prog * .3;
-
-    cam.position.x += (mx * 1.2 - cam.position.x) * .04;
-    cam.position.y += (-my * .8 - cam.position.y) * .04;
-    cam.lookAt(0, 0, 0);
+    panels.forEach(function(m){
+      var d = m.userData;
+      m.position.y = d.by + Math.sin(tt*3 + d.i)*.14;
+      m.rotation.y += (d.rot + mx*.25 - m.rotation.y) * .06;
+      m.rotation.x = Math.sin(tt*2 + d.i)*.04;
+    });
+    s1.rotation.y = tt*.05; s2.rotation.y = -tt*.03;
     renderer.render(scene, cam);
   }
   frame();
