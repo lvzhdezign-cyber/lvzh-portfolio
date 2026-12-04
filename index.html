@@ -4,713 +4,369 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="ggynbtSsoNecYUxSoXFn6CmPBye012Djfx4bUUMWkZQ" />
-  <meta name="description" content="lvzhweb — сайты, лендинги с меню и ценами, утилиты и подготовка к поисковой выдаче от 150 грн." />
-  <title>lvzhweb</title>
+  <meta name="description" content="lvzhweb — сайты, подготовка к поиску, проекты и прайс от 150 грн." />
+  <title>lvzhweb — Сайты и вывод в поиск от 150 грн</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0d10;
-      --surface: #121419;
-      --surface-hover: #171a21;
-      --text: #eceef2;
-      --muted: #9aa0ad;
-      --line: #232730;
-      --white: #ffffff;
+      --bg: #070913;
+      --surface: rgba(18, 23, 42, 0.82);
+      --surface-solid: #12172a;
+      --text: #f5f7ff;
+      --muted: #a4aecb;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #34d399;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 22px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.62;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.18), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(129, 140, 248, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(52, 211, 153, 0.08), transparent 45%);
     }
 
     .wrap {
-      width: 100%;
-      max-width: 960px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 22px;
     }
 
     header {
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
       position: sticky;
-      top: 0;
-      z-index: 20;
+      top: 14px;
+      z-index: 30;
+      padding-top: 14px;
     }
 
-    .header-inner {
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(13, 17, 32, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     .brand {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.96rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text);
       text-decoration: none;
-    }
-
-    .header-right {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 9px;
     }
 
-    .mono-link {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.84rem;
-      color: var(--text);
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+
+    .nav-cta {
       text-decoration: none;
-      border: 1px solid var(--line);
-      padding: 6px 11px;
-      border-radius: 6px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .mono-link:hover {
-      border-color: var(--muted);
-      background: var(--surface);
-    }
-
-    .tabs-bar {
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-    }
-
-    .tabs-list {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 10px 0;
-    }
-
-    .tabs-list::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060811;
+      font-weight: 700;
       font-size: 0.88rem;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 6px;
-      cursor: pointer;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 22px rgba(56, 189, 248, 0.28);
       white-space: nowrap;
-      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--text);
-      background: var(--surface);
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.42);
     }
 
-    .tab-btn.active {
-      color: var(--white);
-      background: var(--surface);
-      border-color: var(--line);
+    .hero {
+      padding: 58px 0 36px;
+      animation: rise 0.45s ease;
     }
 
-    main {
-      flex: 1;
-      padding: 40px 0 64px;
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .kicker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
     h1 {
-      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
-      font-weight: 600;
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08;
       letter-spacing: -0.025em;
-      line-height: 1.2;
-      color: var(--white);
-      margin-bottom: 14px;
+      max-width: 780px;
+      margin-bottom: 16px;
     }
 
-    h2 {
-      font-size: 1.22rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--white);
-      margin: 28px 0 12px;
+    .grad {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    p {
+    .hero p {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 14px;
-      max-width: 74ch;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin-bottom: 26px;
     }
 
-    .lead {
-      font-size: 1.02rem;
-      color: var(--text);
-      max-width: 70ch;
-      margin-bottom: 24px;
-    }
-
-    .stack {
-      display: grid;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 18px 20px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .box:hover {
-      border-color: #323846;
-      background: var(--surface-hover);
-    }
-
-    .box-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-
-    .box-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--white);
-    }
-
-    .mono-meta {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .price-val {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--white);
-      white-space: nowrap;
-    }
-
-    .box p {
-      margin-bottom: 0;
-      font-size: 0.92rem;
-    }
-
-    .points {
-      list-style: none;
-      margin-top: 10px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .points li {
-      font-size: 0.89rem;
-      color: var(--muted);
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .points li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: #5c6375;
-    }
-
-    .actions {
+    .hero-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
+      gap: 12px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .btn-grad {
       text-decoration: none;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 10px 16px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060811;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-grad:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(129, 140, 248, 0.35);
+    }
+
+    .btn-dark {
+      text-decoration: none;
+      background: var(--surface-solid);
       color: var(--text);
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--muted);
-      color: var(--white);
-    }
-
-    .btn.primary {
-      background: var(--white);
-      color: var(--bg);
-      border-color: var(--white);
+      border: 1px solid var(--border);
       font-weight: 600;
+      padding: 13px 20px;
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn.primary:hover {
-      background: #dcdfe6;
-      border-color: #dcdfe6;
-      color: var(--bg);
+    .btn-dark:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
     }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 20px 0;
-      font-size: 0.84rem;
-      color: var(--muted);
+    .pages-section {
+      padding: 16px 0 72px;
     }
 
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
     }
 
-    .footer-links a {
-      color: var(--muted);
+    .page-card {
       text-decoration: none;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .footer-links a:hover {
-      color: var(--white);
+    .page-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
+
+    .page-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .page-card h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .page-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .page-go {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #7dd3fc;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 34px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-flex a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600;
+    }
+
+    .footer-flex a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap header-inner">
-      <a href="#about" class="brand" onclick="openTab('about'); return false;">lvzhweb</a>
-      <div class="header-right">
-        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="mono-link">@lvzhweb</a>
-        <a href="tel:+16068981028" class="mono-link">+1 606 898 1028</a>
+    <div class="wrap">
+      <div class="nav">
+        <a href="index.html" class="brand"><span class="brand-dot"></span>lvzhweb</a>
+        <a href="contact.html" class="nav-cta">@lvzhweb • +1 606 898 1028</a>
       </div>
     </div>
   </header>
 
-  <nav class="tabs-bar" aria-label="Разделы сайта lvzhweb">
-    <div class="wrap tabs-list">
-      <button class="tab-btn active" data-tab="about" onclick="openTab('about')">Кто я</button>
-      <button class="tab-btn" data-tab="story" onclick="openTab('story')">Как начал</button>
-      <button class="tab-btn" data-tab="projects" onclick="openTab('projects')">Проекты</button>
-      <button class="tab-btn" data-tab="pricing" onclick="openTab('pricing')">Стоимость от 150 грн</button>
-      <button class="tab-btn" data-tab="search" onclick="openTab('search')">Как попадают в поиск</button>
-      <button class="tab-btn" data-tab="faq" onclick="openTab('faq')">Частые вопросы</button>
-      <button class="tab-btn" data-tab="contact" onclick="openTab('contact')">Связь</button>
-    </div>
-  </nav>
-
   <main class="wrap">
-    <!-- 1. КТО Я -->
-    <section id="panel-about" class="tab-panel active">
-      <div class="kicker">01 / lvzhweb</div>
-      <h1>Кто я и что делает lvzhweb</h1>
-      <p class="lead">
-        lvzhweb — мой рабочий проект по созданию сайтов, страниц с меню и ценами, утилит и игровых концептов. Делаю упор на чистую структуру, читаемость с телефона, понятную подачу и подготовку сайта к поисковой выдаче.
-      </p>
+    <section class="hero">
+      <div class="pill">lvzhweb • Сайты и вывод в поиск от 150 грн</div>
+      <h1>Сайты, которые <span class="grad">выделяются</span> и находятся в поиске</h1>
       <p>
-        Главная идея простая: сайт не должен отвлекать от сути. Человек открывает страницу, сразу видит, что вы делаете, сколько это стоит или как с вами связаться, и не тратит время на поиски нужной кнопки.
+        Собираю современные сайты, страницы с меню и ценами, утилиты и игровые прототипы. Каждая кнопка ниже открывает отдельную страницу с подробной информацией.
       </p>
-
-      <div class="grid-2">
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Сайты для бизнеса и услуг</span>
-            <span class="mono-meta">от 150 грн</span>
-          </div>
-          <p>Страницы для кофеен, локальных точек, мастеров и сервисов с позициями, ценами, описанием и быстрым переходом в чат.</p>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Подготовка к поиску</span>
-            <span class="mono-meta">Search Console</span>
-          </div>
-          <p>Настраиваю заголовки, описания, мета-теги и отправляю ссылки на сканирование, чтобы сайт мог появляться в поиске Google.</p>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Утилиты и нарезки видео</span>
-            <span class="mono-meta">Интерфейсы и логика</span>
-          </div>
-          <p>Собираю инструменты и экраны под рабочие задачи — например, для работы с короткими роликами, текстом, баннерами и сплит-скрином.</p>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Игровые задумки и прототипы</span>
-            <span class="mono-meta">Web / Desktop / Mobile</span>
-          </div>
-          <p>Прорабатываю механики, экраны и логику мини-игр и интерактивных страниц от первых набросков до рабочего варианта.</p>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="btn primary" onclick="openTab('pricing')">Смотреть цены от 150 грн</button>
-        <button class="btn" onclick="openTab('story')">Как я начал</button>
-        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn">Написать @lvzhweb</a>
+      <div class="hero-btns">
+        <a href="pricing.html" class="btn-grad">Стоимость (от 150 грн)</a>
+        <a href="contact.html" class="btn-dark">Telegram @lvzhweb</a>
+        <a href="tel:+16068981028" class="btn-dark">+1 606 898 1028</a>
       </div>
     </section>
 
-    <!-- 2. КАК НАЧАЛ -->
-    <section id="panel-story" class="tab-panel">
-      <div class="kicker">02 / Путь</div>
-      <h1>Как я начал свою деятельность</h1>
-      <p class="lead">
-        Всё началось с интереса к тому, как устроены сайты, интерфейсы и игры изнутри, и желания собрать что-то своё, а не просто смотреть чужие проекты.
-      </p>
-
-      <div class="stack">
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">С чего всё началось</span>
-            <span class="mono-meta">Первые шаги</span>
+    <section class="pages-section">
+      <div class="pages-grid">
+        <a href="about.html" class="page-card">
+          <div>
+            <span class="page-badge">СТРАНИЦА 01</span>
+            <h2>Кто я</h2>
+            <p>Чем занимается lvzhweb, в чём сильные стороны и какой подход к созданию сайтов и приложений.</p>
           </div>
-          <p>Начинал с разбора того, как устроены страницы, кнопки и блоки. Менял структуру, тестировал разные решения и смотрел, как меняется результат в браузере.</p>
-        </div>
+          <span class="page-go">Перейти на страницу →</span>
+        </a>
 
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Игры, монтаж и форматы контента</span>
-            <span class="mono-meta">Практика</span>
+        <a href="story.html" class="page-card">
+          <div>
+            <span class="page-badge">СТРАНИЦА 02</span>
+            <h2>Как начал</h2>
+            <p>Подробная история старта: от первых экспериментов и игр/нарезок до полноценных проектов и поиска.</p>
           </div>
-          <p>Постепенно затянули темы игр и работы с видео — оформить текст, подобрать подачу, сделать сплит-скрин или собрать удобный интерфейс под задачу. Это научило думать о пользователе и ритме экрана.</p>
-        </div>
+          <span class="page-go">Перейти на страницу →</span>
+        </a>
 
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Переход к сайтам под задачи и бизнес</span>
-            <span class="mono-meta">lvzhweb</span>
+        <a href="projects.html" class="page-card">
+          <div>
+            <span class="page-badge">СТРАНИЦА 03</span>
+            <h2>Проекты</h2>
+            <p>Сайт для кофейни с меню и ценами, инструменты для нарезок видео, игровые концепты и витрина lvzhweb.</p>
           </div>
-          <p>Со временем стало понятно, что навык сборки страниц полезен не только для личных экспериментов, но и для реальных дел: показать меню заведения, рассказать об услуге или дать клиенту понятную страницу с контактами.</p>
-        </div>
+          <span class="page-go">Перейти на страницу →</span>
+        </a>
 
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Публикация, хостинг и поиск</span>
-            <span class="mono-meta">Сегодня</span>
+        <a href="pricing.html" class="page-card">
+          <div>
+            <span class="page-badge">СТРАНИЦА 04</span>
+            <h2>Стоимость сайта в поиске</h2>
+            <p>Тарифы от 150 грн: что входит в базовую постановку в индекс и сколько стоит подготовка под запросы.</p>
           </div>
-          <p>Выложил портфолио на GitHub Pages, подключил Google Search Console, прошёл подтверждение прав и отправил страницу в индекс. Теперь развиваю lvzhweb как площадку для заказов от 150 грн и новых проектов.</p>
-        </div>
-      </div>
-    </section>
+          <span class="page-go">Перейти на страницу →</span>
+        </a>
 
-    <!-- 3. ПРОЕКТЫ -->
-    <section id="panel-projects" class="tab-panel">
-      <div class="kicker">03 / Кейсы и направления</div>
-      <h1>Проекты lvzhweb</h1>
-      <p class="lead">
-        Примеры задач и направлений, с которыми я работаю и которые можно адаптировать под ваш проект.
-      </p>
-
-      <div class="stack">
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Сайт для кофейни</span>
-            <span class="mono-meta">Меню • Цены • Связь</span>
+        <a href="search.html" class="page-card">
+          <div>
+            <span class="page-badge">СТРАНИЦА 05</span>
+            <h2>Как попадают в поиск</h2>
+            <p>Как работает Google Search Console, мета-теги, тексты под запросы и реальные сроки индексации.</p>
           </div>
-          <p>Страница с ассортиментом, ценами, акциями, адресом и быстрым переходом в мессенджер, чтобы гость мог посмотреть предложение за пару секунд.</p>
-          <ul class="points">
-            <li>Удобно открывать с телефона на ходу</li>
-            <li>Легко обновлять позиции и цены</li>
-          </ul>
-        </div>
+          <span class="page-go">Перейти на страницу →</span>
+        </a>
 
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Портфолио и витрина lvzhweb</span>
-            <span class="mono-meta">GitHub Pages • Search Console</span>
+        <a href="contact.html" class="page-card">
+          <div>
+            <span class="page-badge">СТРАНИЦА 06</span>
+            <h2>Telegram и связь</h2>
+            <p>Прямой переход в Telegram @lvzhweb, звонок или копирование контакта +1 606 898 1028.</p>
           </div>
-          <p>Площадка с разделами о проекте, истории старта, перечне работ, расценках от 150 грн и прямыми контактами.</p>
-          <ul class="points">
-            <li>Подтверждённый доступ в Google Search Console</li>
-            <li>Отправленный запрос на индексацию</li>
-          </ul>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Инструменты для нарезок и игровые концепты</span>
-            <span class="mono-meta">UI • Сценарии • Прототипы</span>
-          </div>
-          <p>Концепты и экраны для создания коротких роликов с текстом, баннерами и разделением экрана, а также игровые заготовки.</p>
-          <ul class="points">
-            <li>Понятное расположение элементов управления</li>
-            <li>Акцент на быстрый запуск и проверку идеи</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. СТОИМОСТЬ ОТ 150 ГРН -->
-    <section id="panel-pricing" class="tab-panel">
-      <div class="kicker">04 / Прайс</div>
-      <h1>Стоимость сайта от 150 грн</h1>
-      <p class="lead">
-        Базовая цена на старт — от 150 грн. Итоговая сумма зависит от объёма блоков, наличия текстов/материалов и того, насколько глубоко нужно готовить страницу под поисковые запросы.
-      </p>
-
-      <div class="stack">
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Простая страница + постановка в индекс</span>
-            <span class="price-val">от 150 грн</span>
-          </div>
-          <p>Подходит для аккуратной визитки, страницы под ссылку или быстрого старта с отправкой URL в Google.</p>
-          <ul class="points">
-            <li>Верстка и адаптация под экран телефона и ПК</li>
-            <li>Базовые мета-теги и заголовок страницы</li>
-            <li>Подключение и отправка страницы на индексацию</li>
-          </ul>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Сайт под поиск и заявки</span>
-            <span class="price-val">от 400 грн</span>
-          </div>
-          <p>Если нужно, чтобы страницу было проще находить по тематическим запросам и получать обращения клиентов.</p>
-          <ul class="points">
-            <li>Проработка структуры и текстов под ключевые слова</li>
-            <li>Блоки услуг, цен, преимуществ и контактов</li>
-            <li>Проверка мета-данных и статуса индексации</li>
-          </ul>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Расширенный проект / меню или каталог</span>
-            <span class="price-val">от 800 грн</span>
-          </div>
-          <p>Для проектов с несколькими разделами, позициями меню/товаров, частыми вопросами и доработками под задачу.</p>
-          <ul class="points">
-            <li>Несколько тематических блоков или страниц</li>
-            <li>Детальная проработка контента и навигации</li>
-            <li>Правки после сборки и запуск</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="actions">
-        <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn primary">Узнать точную цену в @lvzhweb</a>
-      </div>
-    </section>
-
-    <!-- 5. КАК ПОПАДАЮТ В ПОИСК -->
-    <section id="panel-search" class="tab-panel">
-      <div class="kicker">05 / Поиск</div>
-      <h1>Как сайт попадает в поиск и что на это влияет</h1>
-      <p class="lead">
-        Когда сайт выложен в сеть и добавлен в Google Search Console, можно отправить запрос на индексирование. Но чтобы людей приводил именно поиск, важны детали.
-      </p>
-
-      <div class="stack">
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">1. Доступность и индексация</span>
-            <span class="mono-meta">Техническая база</span>
-          </div>
-          <p>Страница должна открываться без ошибок, не быть закрытой от роботов и иметь подтверждённые права в Search Console.</p>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">2. Понятные заголовки и тексты</span>
-            <span class="mono-meta">Смысл страницы</span>
-          </div>
-          <p>Поисковик и человек должны сразу понимать, чему посвящена страница: какие услуги оказываете, где находитесь и что предлагаете.</p>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">3. Время на обход</span>
-            <span class="mono-meta">Очередь сканирования</span>
-          </div>
-          <p>После отправки запроса страница попадает в очередь на проверку. Появление в поиске происходит не мгновенно — обычно занимает от нескольких дней до недели и больше.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. ЧАСТЫЕ ВОПРОСЫ -->
-    <section id="panel-faq" class="tab-panel">
-      <div class="kicker">06 / FAQ</div>
-      <h1>Частые вопросы</h1>
-      <p class="lead">
-        Короткие ответы на то, что обычно спрашивают перед стартом.
-      </p>
-
-      <div class="stack">
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Можно ли сделать сайт от 150 грн, если у меня пока нет готового текста?</span>
-            <span class="mono-meta">Да</span>
-          </div>
-          <p>Да. Достаточно рассказать своими словами, что у вас за проект или услуга — я соберу черновой текст и структуру, а затем мы поправим детали.</p>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Нужен ли свой платный домен на старте?</span>
-            <span class="mono-meta">Не обязательно</span>
-          </div>
-          <p>Начать можно и на бесплатном размещении (например, на GitHub Pages), а при необходимости позже подключить свой домен.</p>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Куда писать быстрее всего?</span>
-            <span class="mono-meta">@lvzhweb</span>
-          </div>
-          <p>Быстрее всего ответить в Telegram по адресу @lvzhweb — туда же удобно кидать ссылки, примеры и описания задач.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. СВЯЗЬ -->
-    <section id="panel-contact" class="tab-panel">
-      <div class="kicker">07 / Контакты</div>
-      <h1>Связь с lvzhweb</h1>
-      <p class="lead">
-        Напишите в Telegram или позвоните — обсудим задачу, сроки и стоимость от 150 грн.
-      </p>
-
-      <div class="stack">
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Telegram</span>
-            <span class="mono-meta">@lvzhweb</span>
-          </div>
-          <p>Прямой переход в чат для обсуждения заказа, правок и деталей.</p>
-          <div class="actions" style="margin-top: 14px;">
-            <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer" class="btn primary">Открыть @lvzhweb</a>
-            <button class="btn" onclick="copyValue('@lvzhweb', this)">Скопировать @lvzhweb</button>
-          </div>
-        </div>
-
-        <div class="box">
-          <div class="box-top">
-            <span class="box-title">Телефон</span>
-            <span class="mono-meta">+1 606 898 1028</span>
-          </div>
-          <p>Номер для звонков и связи.</p>
-          <div class="actions" style="margin-top: 14px;">
-            <a href="tel:+16068981028" class="btn">Позвонить +1 606 898 1028</a>
-            <button class="btn" onclick="copyValue('+1 606 898 1028', this)">Скопировать номер</button>
-          </div>
-        </div>
+          <span class="page-go">Перейти на страницу →</span>
+        </a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap footer-inner">
-      <span>lvzhweb — сайты и подготовка к поиску от 150 грн</span>
-      <div class="footer-links">
+    <div class="wrap footer-flex">
+      <span>lvzhweb • Сайты от 150 грн</span>
+      <div>
+        <a href="pricing.html">Стоимость</a>
         <a href="https://t.me/lvzhweb" target="_blank" rel="noopener noreferrer">@lvzhweb</a>
         <a href="tel:+16068981028">+1 606 898 1028</a>
       </div>
     </div>
   </footer>
-
-  <script>
-    function openTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll('.tab-panel').forEach((panel) => {
-        panel.classList.toggle('active', panel.id === 'panel-' + tabId);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function copyValue(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = 'Скопировано';
-        setTimeout(() => {
-          btn.textContent = prev;
-        }, 1500);
-      });
-    }
-  </script>
 </body>
 </html>
